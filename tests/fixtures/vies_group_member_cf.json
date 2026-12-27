@@ -1,0 +1,22 @@
+{
+  "isValid" : false,
+  "requestDate" : "2026-12-27T11:43:15.823Z",
+  "userError" : "INVALID",
+  "name" : "",
+  "address" : "",
+  "requestIdentifier" : "",
+  "originalVatNumber" : "00799960158",
+  "vatNumber" : "00799960158",
+  "viesApproximate" : {
+    "name" : "---",
+    "street" : "---",
+    "postalCode" : "---",
+    "city" : "---",
+    "companyType" : "---",
+    "matchName" : 3,
+    "matchStreet" : 3,
+    "matchPostalCode" : 3,
+    "matchCity" : 3,
+    "matchCompanyType" : 3
+  }
+}

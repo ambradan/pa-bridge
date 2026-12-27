@@ -1,0 +1,22 @@
+{
+  "isValid" : true,
+  "requestDate" : "2026-12-27T11:43:15.474Z",
+  "userError" : "VALID",
+  "name" : "MEDIOBANCA GRUPPO IVA",
+  "address" : "PIAZZETTA E CUCCIA 1 \n20121 MILANO MI\n",
+  "requestIdentifier" : "",
+  "originalVatNumber" : "10536040966",
+  "vatNumber" : "10536040966",
+  "viesApproximate" : {
+    "name" : "---",
+    "street" : "---",
+    "postalCode" : "---",
+    "city" : "---",
+    "companyType" : "---",
+    "matchName" : 3,
+    "matchStreet" : 3,
+    "matchPostalCode" : 3,
+    "matchCity" : 3,
+    "matchCompanyType" : 3
+  }
+}

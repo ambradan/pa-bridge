@@ -1,0 +1,39 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: pa-bridge HTTP connectors (VIES, catasto, cassetto-http) as one container Lambda.
+
+Parameters:
+  ImageUri:
+    Type: String
+    Description: ECR image built from deploy/Dockerfile.lambda
+
+Resources:
+  ConnectorFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      PackageType: Image
+      ImageUri: !Ref ImageUri
+      Architectures: [x86_64]
+      MemorySize: 512
+      Timeout: 60            # RetryPolicy gives up well before this; see http.py
+      # Public administration systems are shared and fragile. Reserved
+      # concurrency is the blunt, reliable global rate limit: at most N
+      # concurrent requests reach any source, whatever the traffic upstream.
+      ReservedConcurrentExecutions: 10
+      # NOT BUILT: one job at a time per customer across Lambdas. In one process
+      # subject_lock.py does it with a lock; Lambdas share no memory or disk, so
+      # the queue has to: an SQS FIFO queue as the event source, each message
+      # sent with MessageGroupId = subject_lock.message_group_id(cf) (a hash,
+      # never the codice fiscale itself). SQS hands out one message per group at
+      # a time, so two jobs for the same customer can't log in together and
+      # close each other's portal session.
+      Environment:
+        Variables:
+          PYTHONUNBUFFERED: "1"
+      LoggingConfig:
+        LogFormat: JSON
+        ApplicationLogLevel: INFO
+
+Outputs:
+  FunctionArn:
+    Value: !GetAtt ConnectorFunction.Arn

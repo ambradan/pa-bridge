@@ -1,0 +1,22 @@
+{
+  "isValid" : true,
+  "requestDate" : "2026-12-27T11:43:15.126Z",
+  "userError" : "VALID",
+  "name" : "GRUPPO IVA INTESA SANPAOLO",
+  "address" : "PIAZZA SAN CARLO 156 \n10121 TORINO TO\n",
+  "requestIdentifier" : "",
+  "originalVatNumber" : "11991500015",
+  "vatNumber" : "11991500015",
+  "viesApproximate" : {
+    "name" : "---",
+    "street" : "---",
+    "postalCode" : "---",
+    "city" : "---",
+    "companyType" : "---",
+    "matchName" : 3,
+    "matchStreet" : 3,
+    "matchPostalCode" : 3,
+    "matchCity" : 3,
+    "matchCompanyType" : 3
+  }
+}

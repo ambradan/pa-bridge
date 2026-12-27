@@ -1,0 +1,1148 @@
+{
+ "cases": {
+  "spid_denied": {
+   "it": {
+    "t": "Il cliente dice di no sul telefono",
+    "s": "Il cliente clicca «Entra con SPID», riceve una notifica sul telefono e la rifiuta.",
+    "n": "Errore di accesso: si riprova.",
+    "c": "Il cliente riceve una notifica dopo l'altra, la scambia per spam e se ne va.",
+    "d": "Si ferma con il motivo «rifiutato dal cliente» e non rimanda nulla. Una nuova richiesta parte solo se la chiede il cliente."
+   },
+   "en": {
+    "t": "The customer refuses on their phone",
+    "s": "The customer clicks 'Log in with SPID' and gets a notification on their phone. They refuse it.",
+    "n": "Login error: try again.",
+    "c": "The customer's phone keeps buzzing. The customer takes it for spam and walks away.",
+    "d": "Stops with the reason 'refused by the customer' and sends nothing more until the customer asks for a new request."
+   },
+   "es": {
+    "t": "El cliente dice que no en el móvil",
+    "s": "El cliente pulsa «Entrar con SPID» y recibe una notificación en el móvil. La rechaza.",
+    "n": "Error de acceso: hay que reintentar.",
+    "c": "El móvil del cliente suena una y otra vez. El cliente lo toma por spam y se va.",
+    "d": "Se detiene con el motivo «rechazado por el cliente» y no reenvía nada. Una nueva solicitud sale solo si la pide el cliente."
+   }
+  },
+  "spid_timeout": {
+   "it": {
+    "t": "Il cliente non risponde",
+    "s": "Il cliente riceve la notifica e non la apre.",
+    "n": "Il portale non risponde: è guasto, si riprova più tardi.",
+    "c": "L'operatore apre un guasto su un portale sano e il cliente riceve un'altra notifica.",
+    "d": "Distingue «il cliente non ha risposto» da «il portale è giù». Aspetta il tempo stabilito controllando lo stato, senza inviare altro."
+   },
+   "en": {
+    "t": "The customer doesn't answer",
+    "s": "The customer gets the notification and leaves it unopened.",
+    "n": "No answer from the portal: it's down, try later.",
+    "c": "Someone reports an outage on a working portal, and the customer gets another notification.",
+    "d": "Tells 'the customer didn't answer' from 'the portal is down'. Polls the status for the agreed time and sends nothing more."
+   },
+   "es": {
+    "t": "El cliente no contesta",
+    "s": "El cliente recibe la notificación y no la abre.",
+    "n": "El portal no responde: está caído, reintentar más tarde.",
+    "c": "Abren una incidencia sobre un portal que funciona y el cliente recibe otra notificación.",
+    "d": "Distingue «el cliente no ha contestado» de «el portal está caído». Espera el tiempo fijado consultando el estado, sin enviar nada más."
+   }
+  },
+  "spid_level": {
+   "it": {
+    "t": "SPID di livello 1",
+    "s": "Il cliente approva, ma la sua identità SPID è di livello 1. Il servizio fiscale richiede il livello 2.",
+    "n": "Credenziali sbagliate.",
+    "c": "Il cliente deve rifare l'accesso con la stessa identità, e fallirà a ogni tentativo.",
+    "d": "Motivo dedicato, «serve SPID di livello 2»: la banca può dire al cliente cosa fare."
+   },
+   "en": {
+    "t": "Level 1 SPID",
+    "s": "The customer approves with a level 1 SPID identity. The tax service requires level 2.",
+    "n": "Wrong credentials.",
+    "c": "You ask the customer to log in again with the same identity. It can never work.",
+    "d": "Returns its own reason, 'needs SPID level 2', so you can tell the customer what to do."
+   },
+   "es": {
+    "t": "SPID de nivel 1",
+    "s": "El cliente aprueba con una identidad SPID de nivel 1; el servicio fiscal pide el nivel 2.",
+    "n": "Credenciales incorrectas.",
+    "c": "Piden al cliente entrar otra vez con la misma identidad: nunca funcionará.",
+    "d": "Motivo propio, «hace falta SPID de nivel 2»: el banco puede decirle al cliente qué hacer."
+   }
+  },
+  "spid_post_once": {
+   "it": {
+    "t": "Un errore sul clic «Entra»",
+    "s": "Il portale risponde 503 alla richiesta che fa partire la notifica, che potrebbe essere partita lo stesso.",
+    "n": "Errore temporaneo: si ripete la richiesta, come tutte le altre.",
+    "c": "Il cliente riceve quattro notifiche per un solo accesso.",
+    "d": "Su quella richiesta si ferma come «fonte non disponibile», senza ripeterla in automatico. Le altre richieste le ripete."
+   },
+   "en": {
+    "t": "An error on the 'Log in' click",
+    "s": "The notification request gets a 503. The customer may have the notification on their phone.",
+    "n": "Temporary error: repeat the request, like any other.",
+    "c": "The customer gets four notifications for one login.",
+    "d": "pa-bridge never retries that request: it stops with 'source unavailable'. Other requests get the usual retries."
+   },
+   "es": {
+    "t": "Un error en el clic de «Entrar»",
+    "s": "La solicitud que lanza la notificación recibe un 503. Quizá la notificación salió igual.",
+    "n": "Error temporal: repetir la solicitud, como cualquier otra.",
+    "c": "Cuatro notificaciones en el móvil del cliente para un solo acceso.",
+    "d": "No repite nunca esa solicitud por su cuenta: se detiene como «fuente no disponible». Las demás solicitudes las reintenta como siempre."
+   }
+  },
+  "subject_busy": {
+   "it": {
+    "t": "Due lavori in parallelo per una persona",
+    "s": "Partono insieme due lavori per Lucia: l'elenco delle dichiarazioni e i documenti. Il portale ammette una sola sessione per persona.",
+    "n": "Partono tutti e due.",
+    "c": "I lavori si chiudono la sessione a vicenda e Lucia riceve due richieste SPID.",
+    "d": "Ferma il secondo lavoro prima che invii nulla: «riprova tra 30 secondi». Il cliente riceve una richiesta sola."
+   },
+   "en": {
+    "t": "Two jobs for the same person at once",
+    "s": "Two jobs for Lucia start together: the list of returns and the documents. The portal allows one session per person.",
+    "n": "Both start.",
+    "c": "They close each other's session and Lucia's phone gets two SPID requests.",
+    "d": "The second job stops before sending anything: 'retry in 30 seconds'. The customer gets one request."
+   },
+   "es": {
+    "t": "Dos trabajos para la misma persona a la vez",
+    "s": "Arrancan a la vez dos trabajos para Lucia: la lista de declaraciones y los documentos. El portal admite una sola sesión por persona.",
+    "n": "Arrancan los dos.",
+    "c": "Cada uno cierra la sesión del otro; a Lucia le llegan dos solicitudes SPID.",
+    "d": "El segundo se detiene antes de enviar nada: «reintentar en 30 segundos». El cliente recibe una sola solicitud."
+   }
+  },
+  "cu_two": {
+   "it": {
+    "t": "Due datori di lavoro nello stesso anno",
+    "s": "Nel 2025 Lucia ha lavorato 120 giorni per Alfa e 245 per Beta: due Certificazioni Uniche per lo stesso anno.",
+    "n": "Si legge una CU: reddito 14.200 €.",
+    "c": "Reddito sottostimato di oltre metà: la banca respinge chi era idoneo.",
+    "d": "Somma le CU di datori diversi per lo stesso anno, riporta i giorni di ciascuna e avvisa che sono più di una."
+   },
+   "en": {
+    "t": "Two employers in the same year",
+    "s": "In 2025 Lucia worked 120 days for Alfa and 245 for Beta: two Certificazioni Uniche (employer income statements) for one year.",
+    "n": "Read one CU: income €14,200.",
+    "c": "You see under half the income and turn down a borrower who qualified.",
+    "d": "Sums CUs from different employers in the same year and warns there are several, with each employer's days."
+   },
+   "es": {
+    "t": "Dos empleadores en el mismo año",
+    "s": "En 2025 Lucia trabajó 120 días para Alfa y 245 para Beta: dos Certificazioni Uniche (certificados de retenciones del empleador) para un mismo año.",
+    "n": "Lee una CU: ingresos de 14.200 €.",
+    "c": "Ingresos infravalorados en más de la mitad: el banco deniega el préstamo a quien cumplía los requisitos.",
+    "d": "Suma las CU de empleadores distintos del mismo año, indica los días de cada una y avisa de que hay más de una."
+   }
+  },
+  "cu_point2": {
+   "it": {
+    "t": "Il contratto a tempo determinato sta nel punto 2",
+    "s": "Beta ha assunto Lucia a tempo determinato. Nel modulo CU 2026 quel reddito va nel punto 2; il punto 1 è per il tempo indeterminato.",
+    "n": "Si legge il punto 1, «redditi di lavoro dipendente».",
+    "c": "Manca il reddito di Beta: per il 2025 risultano 14.200 € invece di 37.610 €.",
+    "d": "Somma i punti 1 e 2 e li riporta anche separati. Se trova compilato un riquadro che non sa leggere, lo segnala."
+   },
+   "en": {
+    "t": "A fixed-term contract goes in point 2",
+    "s": "Beta hired Lucia on a fixed-term contract. On the 2026 CU form that income goes in point 2; point 1 is for open-ended contracts.",
+    "n": "Read point 1, 'employment income'.",
+    "c": "You miss Beta's income: 2025 shows €14,200 instead of €37,610.",
+    "d": "Adds points 1 and 2 and reports each one on its own. It reports any filled box it can't read."
+   },
+   "es": {
+    "t": "El contrato temporal va en el punto 2",
+    "s": "Beta contrató a Lucia con un contrato temporal. En el modelo CU 2026 esos ingresos van en el punto 2; el punto 1 es para contratos indefinidos.",
+    "n": "Lee el punto 1, «rendimientos del trabajo».",
+    "c": "Faltan los ingresos de Beta: para 2025 salen 14.200 € en lugar de 37.610 €.",
+    "d": "Suma los puntos 1 y 2 y también los da por separado. Si encuentra rellenada una casilla que no sabe leer, la señala."
+   }
+  },
+  "cu_replaced": {
+   "it": {
+    "t": "Una CU che corregge la precedente, senza dirlo",
+    "s": "Ad aprile Beta ha emesso una nuova CU per correggere quella di marzo. La copia del dipendente non ha una casella «sostituisce la precedente»: stesso datore, stesso anno, data più recente.",
+    "n": "Si sommano tutte le CU dell'anno.",
+    "c": "Reddito gonfiato: la banca presta su soldi che non esistono.",
+    "d": "Tra le CU dello stesso datore per lo stesso anno tiene la più recente e spiega la scelta. Se le date coincidono, non somma e lascia sconosciuto il reddito dell'anno."
+   },
+   "en": {
+    "t": "A CU that corrects an earlier one, without saying so",
+    "s": "In April Beta issued a new CU to correct the March one. The employee's copy has no 'this replaces that' box: same employer and year, later date.",
+    "n": "Add up every CU of the year.",
+    "c": "You lend against inflated income, money that isn't there.",
+    "d": "For CUs from one employer and year, keeps the latest and states why. With equal dates it leaves that year's income unknown and sums nothing."
+   },
+   "es": {
+    "t": "Una CU que corrige la anterior, sin decirlo",
+    "s": "En abril Beta emitió una nueva CU para corregir la de marzo. En la copia del trabajador ninguna casilla dice «esta sustituye a aquella»: mismo empleador, mismo año, fecha más reciente.",
+    "n": "Suma todas las CU del año.",
+    "c": "Ingresos inflados: el banco presta sobre dinero que no existe.",
+    "d": "Entre las CU del mismo empleador y año, se queda con la más reciente y explica por qué. Si las fechas coinciden, no suma y deja como desconocidos los ingresos de ese año."
+   }
+  },
+  "cu_other_form": {
+   "it": {
+    "t": "Una CU su un modulo diverso",
+    "s": "Il lettore conosce il modulo CU 2026 dell'Agenzia delle Entrate e riceve una CU sul modulo di un altro anno.",
+    "n": "Si cerca l'etichetta e si prende il numero lì vicino.",
+    "c": "Ogni anno riquadri e numeri si spostano: il numero vicino all'etichetta può essere un altro dato.",
+    "d": "Confronta pagina e anno col modulo vuoto ufficiale: se non coincidono, si ferma con «layout cambiato» senza indovinare."
+   },
+   "en": {
+    "t": "A CU on a different form",
+    "s": "The reader knows the 2026 CU form from the Agenzia delle Entrate. The customer's CU is on another year's form.",
+    "n": "Find the label and take the number next to it.",
+    "c": "The Agenzia moves and renumbers boxes by year: the number by the label may be another figure.",
+    "d": "Compares the page with the blank official form and checks the year. On a mismatch it stops with 'layout changed' and makes no guess."
+   },
+   "es": {
+    "t": "Una CU en un modelo distinto",
+    "s": "El lector conoce el modelo CU 2026 publicado por la Agenzia delle Entrate (la AEAT italiana). Llega una CU en el modelo de otro año.",
+    "n": "Busca la etiqueta y toma el número de al lado.",
+    "c": "Cada año la Agenzia mueve casillas y números: el número junto a la etiqueta puede ser otro dato.",
+    "d": "Compara la página con el modelo oficial en blanco y mira el año. Si no coinciden, se detiene con «formato cambiado» y no adivina."
+   }
+  },
+  "draft_730": {
+   "it": {
+    "t": "Un 730 mai inviato",
+    "s": "Da fine aprile nel cassetto c'è il 730 precompilato: una proposta dell'Agenzia, con numeri veri. Lucia non l'ha ancora inviato.",
+    "n": "Dichiarazione dei redditi 2025: reddito 37.610 €.",
+    "c": "La banca valuta una dichiarazione inesistente: il cliente può ancora cambiarla o non presentarla.",
+    "d": "Senza protocollo telematico lo mette tra i «non presentati», con i suoi numeri, separato dalle dichiarazioni."
+   },
+   "en": {
+    "t": "An unsent 730",
+    "s": "From late April the cassetto holds the 730 precompilato, a proposal from the Agenzia with real numbers. Lucia hasn't sent it.",
+    "n": "2025 tax return: income €37,610.",
+    "c": "You decide on a return that doesn't exist. The customer can change it or never file it.",
+    "d": "No protocollo telematico, no tax return. Lists it as 'not filed', numbers kept apart."
+   },
+   "es": {
+    "t": "Un 730 sin enviar",
+    "s": "Desde finales de abril el cassetto contiene el 730 precompilato: una propuesta de la Agenzia delle Entrate (la AEAT italiana), con cifras reales. Lucia aún no lo ha enviado.",
+    "n": "Declaración de la renta 2025: ingresos de 37.610 €.",
+    "c": "El banco decide sobre una declaración que no existe: el cliente aún puede cambiarla o no presentarla.",
+    "d": "Sin protocollo telematico no hay declaración: va a «no presentadas», con sus cifras pero aparte."
+   }
+  },
+  "joint": {
+   "it": {
+    "t": "Il richiedente nel 730 congiunto",
+    "s": "Lucia e Marco hanno presentato un 730 congiunto. Il prestito lo chiede Marco, che nel modulo è la seconda colonna.",
+    "n": "Si legge la prima colonna.",
+    "c": "La banca dà a Marco il reddito di Lucia.",
+    "d": "Cerca la colonna con il codice fiscale del richiedente e legge quella sola, per posizione."
+   },
+   "en": {
+    "t": "The joint 730 and the applicant",
+    "s": "Lucia and Marco filed a joint 730. Marco is applying for the loan, and he is the form's second column.",
+    "n": "Read the first column.",
+    "c": "You credit Marco with Lucia's income.",
+    "d": "Reads by position the one column holding the applicant's codice fiscale."
+   },
+   "es": {
+    "t": "El 730 conjunto: ¿quién es el solicitante?",
+    "s": "Lucia y Marco presentaron un 730 conjunto. Marco pide el préstamo y en el modelo ocupa la segunda columna.",
+    "n": "Lee la primera columna.",
+    "c": "Atribuyen a Marco los ingresos de Lucia.",
+    "d": "Busca la columna con el codice fiscale del solicitante y lee solo esa, por posición."
+   }
+  },
+  "sign": {
+   "it": {
+    "t": "Un credito scritto con il segno meno",
+    "s": "Nel prospetto di liquidazione il risultato di Lucia è «-412,00»: le spetta un rimborso.",
+    "n": "412 € di imposta da pagare.",
+    "c": "La banca vede nel rimborso un debito fiscale.",
+    "d": "Legge il segno: esito «credito». Per Marco, nella stessa dichiarazione, «debito»."
+   },
+   "en": {
+    "t": "A credit written with a minus sign",
+    "s": "Lucia's settlement result is '-412,00': the tax office owes her a refund.",
+    "n": "€412 of tax due.",
+    "c": "You take a refund for a tax debt.",
+    "d": "Reads the sign: outcome 'credit'. Marco, in the same return, gets 'debt'."
+   },
+   "es": {
+    "t": "Un saldo a devolver escrito con signo menos",
+    "s": "En la liquidación, el resultado de Lucia es «-412,00»: le corresponde una devolución.",
+    "n": "412 € de impuesto a pagar.",
+    "c": "Una devolución leída como deuda con el fisco.",
+    "d": "Lee el signo: resultado «a devolver». Para Marco, en la misma declaración, «a pagar»."
+   }
+  },
+  "scan": {
+   "it": {
+    "t": "Una CU scansionata",
+    "s": "La CU del 2024 è la foto di un foglio: nel PDF non c'è testo.",
+    "n": "Nessun reddito trovato: 0 €.",
+    "c": "La banca crede assente un reddito vero.",
+    "d": "Mette il documento tra i «non letti» e segna il 2024 incompleto: reddito null, cioè sconosciuto, e non 0."
+   },
+   "en": {
+    "t": "A scanned CU",
+    "s": "The 2024 CU is a photo of a sheet of paper: the PDF has no text in it.",
+    "n": "No income found: €0.",
+    "c": "You read real income as none.",
+    "d": "Lists the document as 'not read' and marks 2024 incomplete, income null (unknown) instead of zero."
+   },
+   "es": {
+    "t": "Una CU escaneada",
+    "s": "La CU de 2024 es la foto de una hoja de papel: el PDF no tiene texto.",
+    "n": "Ningún ingreso encontrado: 0 €.",
+    "c": "El banco toma unos ingresos reales por falta de ingresos.",
+    "d": "Lo pasa a «no leídos» y deja 2024 incompleto: ingresos null (desconocidos), distinto de cero."
+   }
+  },
+  "order": {
+   "it": {
+    "t": "Il testo del PDF esce in disordine",
+    "s": "Nel testo estratto dal modulo ufficiale gli importi stanno in fondo alla pagina, dopo tutte le etichette, e non indicano il loro riquadro.",
+    "n": "Si prende il primo importo del testo estratto.",
+    "c": "Non si sa se è il punto 1, 2 o 3: tempo indeterminato, determinato o pensione.",
+    "d": "Sottrae dalla pagina il modulo vuoto ufficiale. Quello che resta sono i dati: li assegna uno per uno al riquadro numerato in cui stanno."
+   },
+   "en": {
+    "t": "PDF text out of reading order",
+    "s": "Extract the official form as text and the amounts land at the page bottom, after all the labels, with nothing to tie each one to its box.",
+    "n": "Take the first amount in the extracted text.",
+    "c": "No way to tell point 1, 2 or 3: open-ended, fixed-term or pension.",
+    "d": "Subtracts the blank official form from the page. The rest is data, each piece tied to the numbered box it sits in."
+   },
+   "es": {
+    "t": "El texto del PDF sale desordenado",
+    "s": "Al extraer el texto del modelo oficial, los importes salen al final de la página, tras todas las etiquetas, sin la casilla a la que pertenecen.",
+    "n": "Toma el primer importe del texto extraído.",
+    "c": "Puede ser el punto 1, 2 o 3: indefinido, temporal o pensión.",
+    "d": "Resta de la página el modelo oficial en blanco. Quedan los datos, y cada dato pertenece a la casilla numerada donde está."
+   }
+  },
+  "omocodia": {
+   "it": {
+    "t": "Una lettera dove ci si aspetta una cifra",
+    "s": "Se due persone avessero lo stesso codice fiscale, l'Agenzia sostituisce alcune cifre con lettere: RSSMRA85T10A56NH.",
+    "n": "In quelle posizioni ci vanno cifre: codice non valido. Oppure si «normalizza» in RSSMRA85T10A562S.",
+    "c": "La banca respinge il cliente o fonde due persone in una sola anagrafica.",
+    "d": "Il codice è valido. Legge data e luogo di nascita e tiene la persona distinta."
+   },
+   "en": {
+    "t": "A letter where a digit should be",
+    "s": "If two people would get the same codice fiscale, the tax agency swaps some digits for letters: RSSMRA85T10A56NH.",
+    "n": "The check expects digits there: invalid code. Or it 'normalises' it into RSSMRA85T10A562S.",
+    "c": "You reject the applicant, or merge two people into one record.",
+    "d": "The code is valid. Same decoded birth date and place, separate person."
+   },
+   "es": {
+    "t": "Una letra donde debería ir una cifra",
+    "s": "Si a dos personas les tocara el mismo codice fiscale, la agencia tributaria cambia algunas cifras por letras: RSSMRA85T10A56NH.",
+    "n": "El validador espera cifras en esas posiciones: código no válido. O lo «normaliza» a RSSMRA85T10A562S.",
+    "c": "Solicitante rechazado, o dos personas distintas fusionadas en una sola ficha.",
+    "d": "Da el código por válido, lee igual la fecha y el lugar de nacimiento y lo mantiene como persona distinta."
+   }
+  },
+  "century": {
+   "it": {
+    "t": "Un codice senza secolo",
+    "s": "BNCLRA20A41H501P: nata il 1° gennaio '20 a Roma.",
+    "n": "Si sceglie un secolo: 1920, cioè 106 anni, oppure 2020, cioè 6 anni.",
+    "c": "La banca sbaglia l'età e può scambiare un minore per un adulto, o il contrario.",
+    "d": "Restituisce le due date e avvisa che potrebbe essere minorenne; per saperlo serve un altro documento."
+   },
+   "en": {
+    "t": "The code leaves out the century",
+    "s": "BNCLRA20A41H501P: born on 1 January '20 in Rome.",
+    "n": "Pick a century: 1920, aged 106, or 2020, aged 6.",
+    "c": "Wrong age in the assessment: a minor can pass as an adult, or the other way round.",
+    "d": "Returns both dates and flags a possible minor. Another document settles it."
+   },
+   "es": {
+    "t": "El código no dice el siglo",
+    "s": "BNCLRA20A41H501P: nacida el 1 de enero del '20 en Roma.",
+    "n": "Elige un siglo: 1920, o sea 106 años, o 2020, o sea 6 años.",
+    "c": "Edad equivocada en la evaluación: un menor puede pasar por adulto, o al revés.",
+    "d": "Devuelve ambas fechas y avisa de que podría ser menor. El banco decide con otro documento."
+   }
+  },
+  "feb31": {
+   "it": {
+    "t": "Nata il 31 febbraio",
+    "s": "BNCLRA85B71Z404H: la data nel codice non esiste. Succede ai codici attribuiti con dati sbagliati, che restano validi per la persona.",
+    "n": "Data impossibile, quindi codice falso.",
+    "c": "La banca respinge chi ha un codice fiscale autentico.",
+    "d": "Il codice è valido. Lascia vuota la data di nascita, senza inventarla; luogo di nascita: estero."
+   },
+   "en": {
+    "t": "Born on 31 February",
+    "s": "BNCLRA85B71Z404H encodes a nonexistent date. The agency does issue codes from wrong data, and each stays valid for its holder.",
+    "n": "Impossible date, so a fake code.",
+    "c": "You turn away a person with a genuine codice fiscale.",
+    "d": "The code is valid. Birth date: empty, nothing invented. Birthplace: abroad."
+   },
+   "es": {
+    "t": "Nacida el 31 de febrero",
+    "s": "BNCLRA85B71Z404H: la fecha del código no existe. Ocurre, y un código asignado con datos erróneos sigue siendo el válido de la persona.",
+    "n": "Fecha imposible, así que código falso.",
+    "c": "Rechazan a una persona con un codice fiscale auténtico.",
+    "d": "Da el código por válido y deja vacía la fecha de nacimiento, sin inventarla. Lugar de nacimiento: extranjero."
+   }
+  },
+  "vat_group_prefix": {
+   "it": {
+    "t": "VIES risponde con il nome del gruppo",
+    "s": "Partita IVA 11991500015. VIES risponde «GRUPPO IVA INTESA SANPAOLO»: le società di un Gruppo IVA condividono una sola partita IVA.",
+    "n": "Il nome non coincide con quello del contratto: errore. Oppure coincide con la capogruppo e la pratica va avanti.",
+    "c": "La banca blocca una pratica in regola o verifica la società errata.",
+    "d": "Segnala che è un Gruppo IVA e indica di identificare il cliente con il suo codice fiscale."
+   },
+   "en": {
+    "t": "VIES returns the VAT group's name",
+    "s": "VAT number 11991500015. VIES answers 'GRUPPO IVA INTESA SANPAOLO': companies in a VAT group share one VAT number.",
+    "n": "The name doesn't match the contract: error. Or it matches the parent company and the application goes through.",
+    "c": "You block a sound application, or check the wrong company.",
+    "d": "Flags the VAT group and says to identify the borrower by its own codice fiscale."
+   },
+   "es": {
+    "t": "VIES da el nombre del grupo",
+    "s": "Partita IVA 11991500015. VIES responde «GRUPPO IVA INTESA SANPAOLO»: las sociedades de un Gruppo IVA comparten una sola partita IVA.",
+    "n": "El nombre no coincide con el del contrato: error. O coincide con la matriz y el expediente sigue adelante.",
+    "c": "Bloquean un expediente en regla, o comprueban la sociedad equivocada.",
+    "d": "Indica que es un Gruppo IVA y que hay que identificar al cliente por su propio codice fiscale."
+   }
+  },
+  "vat_group_suffix": {
+   "it": {
+    "t": "Lo stesso caso, scritto al contrario",
+    "s": "Partita IVA 10536040966: «MEDIOBANCA GRUPPO IVA». Qui le parole stanno in fondo.",
+    "n": "Il nome non inizia con «GRUPPO IVA»: società ordinaria.",
+    "c": "Il Gruppo IVA passa per una società qualunque.",
+    "d": "Lo riconosce ovunque compaiano le parole."
+   },
+   "en": {
+    "t": "The same case, written the other way round",
+    "s": "VAT number 10536040966: 'MEDIOBANCA GRUPPO IVA'. Here the words come last.",
+    "n": "A 'starts with GRUPPO IVA' check misses it.",
+    "c": "The VAT group passes as an ordinary company.",
+    "d": "Spots the words in any position."
+   },
+   "es": {
+    "t": "El mismo caso, escrito al revés",
+    "s": "Partita IVA 10536040966: «MEDIOBANCA GRUPPO IVA». Aquí las palabras van al final.",
+    "n": "Un control del tipo «empieza por GRUPPO IVA» no lo ve.",
+    "c": "El Gruppo IVA pasa por una sociedad cualquiera.",
+    "d": "Lo reconoce con las palabras en cualquier posición."
+   }
+  },
+  "group_member": {
+   "it": {
+    "t": "Una banca vera che VIES chiama «non valida»",
+    "s": "00799960158 è il codice fiscale di Intesa Sanpaolo S.p.A. VIES risponde: non valido. Intesa fa parte del Gruppo IVA, e l'iscrizione a VIES è facoltativa.",
+    "n": "L'azienda non esiste o ha cessato l'attività.",
+    "c": "Una banca legge che il suo cliente non esiste.",
+    "d": "«Non trovato in VIES»: avvisa che l'azienda può esistere e rimanda al registro dell'Agenzia delle Entrate."
+   },
+   "en": {
+    "t": "A real bank that VIES calls 'invalid'",
+    "s": "00799960158 is Intesa Sanpaolo S.p.A.'s codice fiscale. VIES answers 'invalid': it's inside the VAT group, and VIES enrolment is optional.",
+    "n": "The company doesn't exist or has ceased trading.",
+    "c": "You tell a bank its client doesn't exist.",
+    "d": "'Not in VIES', with a note that the company can exist outside VIES and a pointer to the Agenzia delle Entrate register."
+   },
+   "es": {
+    "t": "Un banco real, «no válido» para VIES",
+    "s": "00799960158 es el codice fiscale de Intesa Sanpaolo S.p.A. VIES responde: no válido. Está dentro del Gruppo IVA y, de todos modos, darse de alta en VIES es voluntario.",
+    "n": "La empresa no existe o ha cesado su actividad.",
+    "c": "Le dicen a un banco que su cliente no existe.",
+    "d": "«No encontrado en VIES», con una nota: la empresa puede existir y el banco lo comprueba en el registro de la Agenzia delle Entrate."
+   }
+  },
+  "typo": {
+   "it": {
+    "t": "Una cifra sbagliata",
+    "s": "00905811007: un errore di battitura. L'ultima cifra di una partita IVA serve a controllare le altre.",
+    "n": "Domanda a VIES, che risponde «non valida»: azienda sconosciuta.",
+    "c": "Un errore di inserimento passa per azienda inesistente.",
+    "d": "Riconosce l'errore prima di chiedere: input non valido, nessuna richiesta inviata."
+   },
+   "en": {
+    "t": "One wrong digit",
+    "s": "00905811007: a typo. A VAT number ends in a check digit for the others.",
+    "n": "Ask VIES, get 'invalid', conclude the company is unknown.",
+    "c": "You call a data-entry mistake a nonexistent company.",
+    "d": "Catches the mistake before asking: invalid input, no request sent."
+   },
+   "es": {
+    "t": "Una cifra equivocada",
+    "s": "00905811007: una errata. La última cifra de una partita IVA es de control: comprueba las demás.",
+    "n": "Consulta a VIES, recibe «no válida» y concluye que la empresa es desconocida.",
+    "c": "Por una errata, el banco da una empresa por inexistente.",
+    "d": "Detecta el error antes de consultar: entrada no válida, ninguna solicitud enviada."
+   }
+  },
+  "street": {
+   "it": {
+    "t": "Un indirizzo che cade in mezzo alla strada",
+    "s": "Torino, 45.0703, 7.6869. Le coordinate di un indirizzo cadono quasi sempre sulla via, dove non ci sono particelle.",
+    "n": "Nessuna particella: l'immobile non esiste, o l'indirizzo è sbagliato.",
+    "c": "La banca scarta una garanzia vera.",
+    "d": "Controlla se lì c'è un foglio di mappa: c'è, quindi è strada. Propone di cercare entro 20 metri, e in quel caso elenca le particelle vicine senza sceglierne una."
+   },
+   "en": {
+    "t": "An address geocoded to the middle of the street",
+    "s": "Turin, 45.0703, 7.6869. Geocoders put most addresses on the street, and streets have no parcels.",
+    "n": "No parcel: the property doesn't exist, or the address is wrong.",
+    "c": "You throw out real collateral.",
+    "d": "Checks for a map sheet at that point. It finds one, so the point is a street. Offers a 20-metre search that lists nearby parcels and picks none."
+   },
+   "es": {
+    "t": "Una dirección que cae en mitad de la calle",
+    "s": "Turín, 45.0703, 7.6869. Las coordenadas de una dirección casi siempre caen en la calle, y en la calle no hay parcelas.",
+    "n": "Ninguna parcela: el inmueble no existe, o la dirección está mal.",
+    "c": "Descartan una garantía que existe.",
+    "d": "Comprueba si ahí hay una hoja del mapa catastral: la hay, así que es calle. Propone buscar en un radio de 20 metros, y en ese caso enumera las parcelas cercanas sin elegir ninguna."
+   }
+  },
+  "bolzano": {
+   "it": {
+    "t": "Bolzano: la mappa è vuota",
+    "s": "In Trentino-Alto Adige gli immobili sono nel Libro fondiario (sistema tavolare), fuori dal catasto dell'Agenzia delle Entrate.",
+    "n": "Qui non c'è niente su cui concedere un mutuo.",
+    "c": "Un'intera regione sembra senza immobili.",
+    "d": "«Fuori copertura, zona tavolare»: l'immobile può esistere e si cerca nel Libro fondiario."
+   },
+   "en": {
+    "t": "Bolzano: the map is empty",
+    "s": "Trentino-Alto Adige keeps property in the Libro fondiario, the land-book system, outside the Agenzia delle Entrate catasto.",
+    "n": "There's nothing here to lend against.",
+    "c": "A whole region appears to have no property.",
+    "d": "'Outside coverage, land-book area': the property may exist; look in the Libro fondiario."
+   },
+   "es": {
+    "t": "Bolzano: el mapa está vacío",
+    "s": "En Trentino-Alto Adigio los inmuebles figuran en el Libro fondiario (sistema tavolare, parecido al Registro de la Propiedad), fuera del catasto de la Agenzia delle Entrate.",
+    "n": "Aquí no hay nada sobre lo que conceder una hipoteca.",
+    "c": "Una región entera aparece sin inmuebles.",
+    "d": "«Fuera de cobertura, zona tavolare»: el inmueble puede existir y hay que buscarlo en el Libro fondiario."
+   }
+  },
+  "sea": {
+   "it": {
+    "t": "In mare aperto",
+    "s": "Il caso di controllo, 43.0, 10.0: anche qui la mappa è vuota, ma per un altro motivo.",
+    "n": "Stessa risposta di Bolzano: per un sistema ingenuo i due casi sono identici.",
+    "c": "La banca confonde «qui non c'è niente» con «sta in un altro registro».",
+    "d": "«Fuori copertura», senza l'avviso sul Libro fondiario."
+   },
+   "en": {
+    "t": "Out at sea",
+    "s": "The control case, 43.0, 10.0: the map is empty here too, for a different reason.",
+    "n": "Same answer as Bolzano: to a naive system the two cases look identical.",
+    "c": "You can't tell 'nothing here' from 'it's in another registry'.",
+    "d": "'Outside coverage', without the land-book note."
+   },
+   "es": {
+    "t": "En mar abierto",
+    "s": "El caso de control, 43.0, 10.0: aquí el mapa también está vacío, pero por otro motivo.",
+    "n": "La misma respuesta que en Bolzano: para un sistema ingenuo, los dos casos son idénticos.",
+    "c": "El sistema trata igual «aquí no hay nada» y «está en otro registro».",
+    "d": "«Fuera de cobertura», sin el aviso sobre el Libro fondiario."
+   }
+  },
+  "trieste": {
+   "it": {
+    "t": "Trieste: la particella c'è, il registro è un altro",
+    "s": "La mappa mostra la particella 2873/1. A Trieste proprietà e ipoteche stanno nel Libro fondiario, fuori dalle visure dell'Agenzia.",
+    "n": "Particella trovata: si chiede la visura all'Agenzia delle Entrate.",
+    "c": "Si cercano le ipoteche nel registro sbagliato.",
+    "d": "Restituisce la particella con «registro: tavolare» e la sezione."
+   },
+   "en": {
+    "t": "Trieste: the parcel is there, the registry is elsewhere",
+    "s": "The map shows parcel 2873/1. Trieste keeps ownership and mortgages in the Libro fondiario, outside Agenzia records.",
+    "n": "Parcel found: order the record from Agenzia delle Entrate.",
+    "c": "You look up mortgages in the wrong registry.",
+    "d": "Returns the parcel marked 'registry: land book', with its section."
+   },
+   "es": {
+    "t": "Trieste: la parcela está, el registro es otro",
+    "s": "El mapa muestra la parcela 2873/1, pero en Trieste propiedad e hipotecas constan en el Libro fondiario, fuera de los registros de la Agenzia.",
+    "n": "Parcela encontrada: pide el certificado a la Agenzia delle Entrate.",
+    "c": "Buscan las hipotecas en el registro equivocado.",
+    "d": "Devuelve la parcela con «registro: tavolare» y su sección."
+   }
+  },
+  "gorizia": {
+   "it": {
+    "t": "Gorizia: una particella che inizia con un punto",
+    "s": "Riferimento letto: particella «.962». Nel sistema tavolare il punto indica una particella edificiale, cioè un edificio.",
+    "n": "«.962» è un errore di lettura: si toglie il punto.",
+    "c": "Senza il punto si indica un'altra particella: la fondiaria 962, se esiste.",
+    "d": "Tiene il punto e lo traduce: particella edificiale."
+   },
+   "en": {
+    "t": "Gorizia: a parcel number that starts with a dot",
+    "s": "Reference read: parcel '.962'. In the land-book system the dot marks a building parcel.",
+    "n": "'.962' is a parsing error: strip the dot.",
+    "c": "Without the dot it points to another parcel: land parcel 962, if there is one.",
+    "d": "Keeps the dot and translates it: building parcel."
+   },
+   "es": {
+    "t": "Gorizia: un número de parcela que empieza por un punto",
+    "s": "Referencia leída: parcela «.962». En el sistema tavolare, el punto indica una parcela edificada, es decir, un edificio.",
+    "n": "«.962» es un error de lectura: quita el punto.",
+    "c": "Sin el punto es otra parcela: la de terreno 962, si existe.",
+    "d": "Conserva el punto y lo traduce: parcela edificada."
+   }
+  },
+  "cortina": {
+   "it": {
+    "t": "Cortina: in Veneto, ma tavolare",
+    "s": "Cortina d'Ampezzo è in provincia di Belluno, ma per ragioni storiche usa il Libro fondiario.",
+    "n": "Veneto, quindi catasto ordinario.",
+    "c": "Lo stesso errore di Trieste, in un comune che sfugge a una regola per provincia.",
+    "d": "Riconosce il comune oltre alla provincia: registro tavolare."
+   },
+   "en": {
+    "t": "Cortina: in Veneto, but land-book",
+    "s": "Cortina d'Ampezzo is in the province of Belluno, but for historical reasons uses the Libro fondiario.",
+    "n": "Veneto, so ordinary catasto.",
+    "c": "The Trieste mistake again, somewhere a province-level rule can't see it.",
+    "d": "Recognises the comune as well as the province: land-book registry."
+   },
+   "es": {
+    "t": "Cortina: en el Véneto, pero tavolare",
+    "s": "Cortina d'Ampezzo está en la provincia de Belluno, pero por razones históricas usa el Libro fondiario.",
+    "n": "Véneto, así que catasto ordinario.",
+    "c": "El mismo error que en Trieste, en un sitio donde una regla por provincia no lo ve.",
+    "d": "Reconoce el municipio además de la provincia: registro tavolare."
+   }
+  },
+  "valsamoggia": {
+   "it": {
+    "t": "Valsamoggia: cinque comuni fusi in uno",
+    "s": "Dal 2014 Bazzano, Crespellano, Monteveglio e altri due sono un solo comune. La mappa li tiene separati come sezioni, e i numeri di foglio e particella si ripetono.",
+    "n": "Si salva comune + foglio + particella.",
+    "c": "Lo stesso identificativo può indicare due immobili diversi.",
+    "d": "Riporta ogni volta la sezione e avvisa che, senza, l'identificativo è ambiguo."
+   },
+   "en": {
+    "t": "Valsamoggia: five comuni merged into one",
+    "s": "Since 2014 Bazzano, Crespellano, Monteveglio and two others are one comune. The map keeps them apart as sections, and sheet and parcel numbers repeat.",
+    "n": "Store comune + sheet + parcel.",
+    "c": "The same identifier can point to two different properties.",
+    "d": "Returns the section every time and warns the identifier is ambiguous without it."
+   },
+   "es": {
+    "t": "Valsamoggia: cinco municipios convertidos en uno",
+    "s": "Desde 2014, Bazzano, Crespellano, Monteveglio y otros dos son un solo municipio. El mapa los mantiene separados como secciones, y los números de hoja y parcela se repiten.",
+    "n": "Guarda municipio + hoja + parcela.",
+    "c": "El mismo identificador puede señalar dos inmuebles distintos.",
+    "d": "Devuelve siempre la sección y avisa de que, sin ella, el identificador no es único."
+   }
+  },
+  "refused": {
+   "it": {
+    "t": "Il servizio rifiuta una richiesta che la mattina accettava",
+    "s": "Dopo una cinquantina di richieste ravvicinate, il servizio del catasto risponde «ERRX-2» alla stessa richiesta di prima. Una richiesta malformata riceve un messaggio diverso.",
+    "n": "Errore di formato: il servizio è cambiato, correggere il codice.",
+    "c": "Un ingegnere riceve un falso allarme, e bastava rallentare.",
+    "d": "«Fonte non disponibile, rifiuto»: aspettare e riprovare più tardi. Da allora test e pagina non interrogano più il servizio dal vivo."
+   },
+   "en": {
+    "t": "The service refuses a request it accepted that morning",
+    "s": "After about fifty requests in a row, the cadastral service answers 'ERRX-2' to an identical request. A malformed request gets a different message.",
+    "n": "Format error: the service changed, the code needs fixing.",
+    "c": "A false alarm for an engineer, when slowing down was enough.",
+    "d": "'Source unavailable, refused': wait and retry later. Since then the tests and this page don't query the live service."
+   },
+   "es": {
+    "t": "El servicio rechaza una solicitud que por la mañana aceptaba",
+    "s": "Tras unas cincuenta solicitudes seguidas, el servicio del catasto responde «ERRX-2» a la misma solicitud exacta. Una solicitud mal formada de verdad recibe otro mensaje.",
+    "n": "Error de formato: el servicio ha cambiado, hay que corregir el código.",
+    "c": "Un ingeniero recibe una falsa alarma, y bastaba con ir más despacio.",
+    "d": "«Fuente no disponible, rechazo»: esperar y reintentar más tarde. Desde entonces, los tests y esta página ya no consultan el servicio en directo."
+   }
+  },
+  "years": {
+   "it": {
+    "t": "L'anno sbagliato",
+    "s": "Il contribuente presenta il 730/2023 nel 2023, per i redditi del 2022. Il portale scrive «anno: 2023».",
+    "n": "Redditi del 2023.",
+    "c": "Tutta la storia dei redditi slitta di un anno.",
+    "d": "Ogni dichiarazione ha due campi distinti, anno del modello e anno d'imposta. Se etichetta e anno non tornano, si ferma."
+   },
+   "en": {
+    "t": "The wrong year",
+    "s": "You file the 730/2023 return in 2023 for 2022 income. The portal says 'year: 2023'.",
+    "n": "2023 income.",
+    "c": "The whole income history shifts by one year.",
+    "d": "Each return has two fields, model year and tax year. If label and year disagree, it stops."
+   },
+   "es": {
+    "t": "El año equivocado",
+    "s": "El modelo 730/2023 se presenta en 2023 y recoge los ingresos de 2022. El portal pone «año: 2023».",
+    "n": "Ingresos de 2023.",
+    "c": "Todo el historial de ingresos se desplaza un año.",
+    "d": "Cada declaración tiene dos campos distintos, año del modelo y año fiscal. Si la etiqueta y el año no cuadran, se detiene."
+   }
+  },
+  "integrativa": {
+   "it": {
+    "t": "Una dichiarazione corretta in un secondo momento",
+    "s": "Per il 2023 ci sono due dichiarazioni: l'ordinaria e un'integrativa presentata dopo, che la sostituisce.",
+    "n": "Si sommano tutte le righe, oppure si prende la prima.",
+    "c": "Reddito 2023 contato due volte, o preso dalla versione superata.",
+    "d": "Per ogni anno usa l'ultima presentata e mostra l'altra, segnata come sostituita."
+   },
+   "en": {
+    "t": "A return corrected later",
+    "s": "For 2023 there are two returns: the original and a later integrativa that replaces it.",
+    "n": "Add up every row, or take the first one.",
+    "c": "You count 2023 income twice or use the superseded version.",
+    "d": "For each year the latest filing counts; the other stays visible, marked as superseded."
+   },
+   "es": {
+    "t": "Una declaración corregida más tarde",
+    "s": "Para 2023 hay dos declaraciones: la ordinaria y una integrativa presentada después, que la sustituye.",
+    "n": "Suma todas las filas, o toma la primera.",
+    "c": "Los ingresos de 2023 contados dos veces, o tomados de la versión superada.",
+    "d": "Para cada año cuenta la última presentada; la otra sigue visible, marcada como sustituida."
+   }
+  },
+  "nulls": {
+   "it": {
+    "t": "Un anno senza imposta",
+    "s": "Per il 2022 l'imposta netta è «—»: non dovuta, per esempio per effetto delle detrazioni.",
+    "n": "Trattino uguale a 0,00 €. Oppure riga illeggibile, da scartare.",
+    "c": "Un dato mancante passa per numero, o un anno sparisce.",
+    "d": "Lascia il valore vuoto (null) con un avviso. Non lo mette a zero e tiene la riga."
+   },
+   "en": {
+    "t": "A year with no tax due",
+    "s": "For 2022 net tax shows '—': none due, for instance from deductions.",
+    "n": "Read the dash as €0.00, or drop the row as unreadable.",
+    "c": "You invent a number for a missing value, or lose a year.",
+    "d": "Keeps it empty (null) with a warning, and keeps the row."
+   },
+   "es": {
+    "t": "Un año sin impuesto",
+    "s": "Para 2022 el impuesto neto aparece como «—»: no se debe nada, por ejemplo por las deducciones.",
+    "n": "Convierte el guion en 0,00 €, o descarta la fila por ilegible.",
+    "c": "Un dato ausente sale como número, o desaparece un año.",
+    "d": "Lo deja vacío (null) con aviso, sin ponerlo a cero ni descartarlo."
+   }
+  },
+  "maintenance": {
+   "it": {
+    "t": "La pagina di manutenzione che dice «tutto bene»",
+    "s": "Durante la manutenzione programmata il portale risponde con codice 200, cioè successo, e una pagina HTML.",
+    "n": "Arriva HTML al posto dei dati: il formato è cambiato.",
+    "c": "Un falso allarme, o richieste a raffica contro un servizio fermo.",
+    "d": "«Fonte non disponibile: manutenzione», dopo una sola richiesta."
+   },
+   "en": {
+    "t": "The maintenance page that says 'all good'",
+    "s": "During planned maintenance the portal answers with status 200, meaning success, and an HTML page.",
+    "n": "HTML instead of data: the format changed.",
+    "c": "A false alarm, or a burst of retries against a service that's down.",
+    "d": "'Source unavailable: maintenance', after a single request."
+   },
+   "es": {
+    "t": "La página de mantenimiento que dice «todo bien»",
+    "s": "Durante el mantenimiento programado el portal responde con código 200, es decir, éxito, y una página HTML.",
+    "n": "Llega HTML en lugar de datos: el formato ha cambiado.",
+    "c": "Una falsa alarma, o una ráfaga de reintentos contra un servicio parado.",
+    "d": "«Fuente no disponible: mantenimiento», tras una sola solicitud."
+   }
+  },
+  "token": {
+   "it": {
+    "t": "L'accesso scade a metà lettura",
+    "s": "Il portale concede un permesso di pochi secondi. Se le pagine sono lente, scade prima della fine.",
+    "n": "Errore 401, credenziali sbagliate: si chiede al cliente di rifare l'accesso.",
+    "c": "La banca disturba il cliente per un problema non suo.",
+    "d": "Rinnova il permesso e continua dalla stessa pagina."
+   },
+   "en": {
+    "t": "Access expires halfway through",
+    "s": "The portal grants access for a few seconds. With slow pages it runs out before the end.",
+    "n": "Error 401, wrong credentials: ask the customer to log in again.",
+    "c": "You bother the customer over a problem on your side.",
+    "d": "Renews the access and carries on from the same page."
+   },
+   "es": {
+    "t": "El acceso caduca a mitad de lectura",
+    "s": "El portal concede un permiso de pocos segundos. Si las páginas van lentas, caduca antes de terminar.",
+    "n": "Error 401, credenciales incorrectas: pedir al cliente que vuelva a entrar.",
+    "c": "Molestan al cliente por un problema ajeno.",
+    "d": "Renueva el permiso y sigue desde la misma página."
+   }
+  },
+  "kicked": {
+   "it": {
+    "t": "Il cliente entra nel portale mentre leggiamo",
+    "s": "Il portale ammette una sola sessione per persona: se il cliente entra, la nostra si chiude.",
+    "n": "Accesso negato. Oppure si rientra, in continuazione.",
+    "c": "Pratica fallita, o il cliente buttato fuori dal suo portale a ripetizione, con una notifica ogni volta.",
+    "d": "Chiede un nuovo accesso una volta sola (una seconda notifica al cliente) e riprende dalla stessa pagina."
+   },
+   "en": {
+    "t": "The customer logs in while we're reading",
+    "s": "The portal allows one session per person: if the customer logs in, ours ends.",
+    "n": "Access denied. Or log back in, over and over.",
+    "c": "A failed application, or the customer kicked out of their own portal again and again, with a notification each time.",
+    "d": "Asks for one new login (a second notification to the customer) and resumes from the same page."
+   },
+   "es": {
+    "t": "El cliente entra en el portal mientras leemos",
+    "s": "El portal admite una sola sesión por persona: si el cliente entra, la nuestra se cierra.",
+    "n": "Acceso denegado. O vuelve a entrar una y otra vez.",
+    "c": "Un expediente fallido, o el cliente expulsado una y otra vez de su propio portal, con una notificación cada vez.",
+    "d": "Pide un nuevo acceso una sola vez (una segunda notificación al cliente) y retoma desde la misma página."
+   }
+  },
+  "kicked_twice": {
+   "it": {
+    "t": "La sessione cade di nuovo",
+    "s": "Dopo il rientro, la nostra sessione si chiude un'altra volta: il cliente è nel portale, o un altro sistema usa il suo accesso.",
+    "n": "Si riprova finché non funziona.",
+    "c": "Il cliente perde l'accesso al suo portale all'infinito, con una notifica ogni volta.",
+    "d": "Rientra una volta sola, poi si ferma con un motivo chiaro."
+   },
+   "en": {
+    "t": "Our session is closed again",
+    "s": "After we log back in, the portal closes our session again: the customer is in, or another system is using their access.",
+    "n": "Retry until it works.",
+    "c": "You kick the customer out of their own portal without end, a notification each time.",
+    "d": "Makes one more login, then stops with a clear reason."
+   },
+   "es": {
+    "t": "La sesión se vuelve a cerrar",
+    "s": "Tras volver a entrar, nuestra sesión se cierra otra vez: el cliente está en el portal, u otro sistema usa su acceso.",
+    "n": "Reintenta hasta que funcione.",
+    "c": "Expulsan al cliente de su portal sin fin, con una notificación cada vez.",
+    "d": "Vuelve a entrar una sola vez y después se detiene con un motivo claro."
+   }
+  },
+  "truncated": {
+   "it": {
+    "t": "Pagine perse per strada",
+    "s": "Il portale annuncia quante dichiarazioni ci sono, poi ne consegna solo una parte.",
+    "n": "Questa persona ha presentato meno dichiarazioni.",
+    "c": "Una storia dei redditi incompleta presa per completa.",
+    "d": "Confronta col totale annunciato e si ferma: dato incompleto. La storia può essere più lunga."
+   },
+   "en": {
+    "t": "Pages lost on the way",
+    "s": "The portal announces the number of returns, then delivers part of them.",
+    "n": "This person filed fewer returns.",
+    "c": "You treat a partial income history as whole.",
+    "d": "Checks the announced total and stops: incomplete data. The history may be longer."
+   },
+   "es": {
+    "t": "Páginas perdidas por el camino",
+    "s": "El portal anuncia cuántas declaraciones hay y luego entrega solo una parte.",
+    "n": "Esta persona ha presentado menos declaraciones.",
+    "c": "Un historial de ingresos incompleto tomado por completo.",
+    "d": "Compara con el total anunciado y se detiene: dato incompleto. El historial puede ser más largo."
+   }
+  },
+  "browser": {
+   "it": {
+    "t": "Lo stesso portale, letto con un browser vero",
+    "s": "Due modi di leggere: ripetere le chiamate del sito, che è veloce, oppure aprire un browser come una persona, che è lento ma regge quando il sito cambia.",
+    "n": "Se ne sceglie uno.",
+    "c": "Se il sito cambia, tutto si ferma finché qualcuno riscrive il codice.",
+    "d": "Li tiene entrambi e verifica che restituiscano gli stessi dati."
+   },
+   "en": {
+    "t": "The same portal, read with a real browser",
+    "s": "You can replay the site's own calls, which is fast, or open a browser as a person would, which is slow and survives site changes.",
+    "n": "Pick one.",
+    "c": "A site change stops everything until someone rewrites the code.",
+    "d": "Keeps both and checks they return the same data."
+   },
+   "es": {
+    "t": "El mismo portal, leído con un navegador de verdad",
+    "s": "Dos formas de leerlo: repetir las llamadas del propio sitio, que es rápido, o abrir un navegador como lo haría una persona, que es lento pero aguanta los cambios en el sitio.",
+    "n": "Elige una.",
+    "c": "Si el sitio cambia, todo se para hasta que alguien reescribe el código.",
+    "d": "Mantiene las dos y comprueba que devuelven los mismos datos."
+   }
+  }
+ },
+ "groups": {
+  "spid": {
+   "it": [
+    "Accesso SPID",
+    "Il cliente entra con SPID e approva sul telefono. Portale e telefono sono simulati in locale, senza identità vere."
+   ],
+   "en": [
+    "SPID login",
+    "The customer logs in with SPID and approves on their phone. Portal and phone are local fakes, no real identities."
+   ],
+   "es": [
+    "Acceso con SPID",
+    "El cliente entra con SPID y aprueba en el móvil. pa-bridge simula en local portal y móvil, sin identidad real."
+   ]
+  },
+  "documenti": {
+   "it": [
+    "Documenti PDF: CU e 730",
+    "Certificazione Unica e modello 730 in PDF. La CU è il modulo ufficiale 2026 dell'Agenzia delle Entrate con persone e importi inventati; il 730 è ancora un'imitazione semplificata."
+   ],
+   "en": [
+    "PDF documents: CU and 730",
+    "Certificazione Unica and 730 return as PDF. The CU is the official 2026 form from the Agenzia delle Entrate with invented people and amounts; the 730 remains a simplified imitation."
+   ],
+   "es": [
+    "Documentos PDF: CU y 730",
+    "Certificazione Unica y declaración 730 en PDF. La CU es el modelo oficial 2026 de la Agenzia delle Entrate con personas e importes inventados; el 730 sigue siendo una imitación simplificada."
+   ]
+  },
+  "cf": {
+   "it": [
+    "Codice fiscale",
+    "Il codice fiscale contiene data, sesso e luogo di nascita, a volte in forme inattese."
+   ],
+   "en": [
+    "Codice fiscale (tax code)",
+    "The codice fiscale encodes birth date, sex and place, with a few surprises."
+   ],
+   "es": [
+    "Codice fiscale (el NIF italiano)",
+    "El codice fiscale codifica fecha, sexo y lugar de nacimiento, a veces de formas inesperadas."
+   ]
+  },
+  "vies": {
+   "it": [
+    "Partita IVA (VIES)",
+    "Il servizio europeo VIES dice se una partita IVA è attiva negli scambi UE. Risposte registrate dal servizio vero."
+   ],
+   "en": [
+    "VAT number (VIES)",
+    "The EU VIES service says if a VAT number is active for intra-EU trade. Responses are recordings of the live service."
+   ],
+   "es": [
+    "Partita IVA (VIES)",
+    "El servicio europeo VIES indica si una partita IVA está activa para operaciones intracomunitarias. Respuestas registradas del servicio real."
+   ]
+  },
+  "catasto": {
+   "it": [
+    "Catasto",
+    "La mappa catastale dell'Agenzia delle Entrate: dalle coordinate di un punto alla particella."
+   ],
+   "en": [
+    "Land registry (catasto)",
+    "The Agenzia delle Entrate cadastral map: from a point's coordinates to the parcel."
+   ],
+   "es": [
+    "Catastro (catasto)",
+    "El mapa catastral de la Agenzia delle Entrate: de las coordenadas de un punto a la parcela."
+   ]
+  },
+  "redditi": {
+   "it": [
+    "Elenco delle dichiarazioni",
+    "L'elenco delle dichiarazioni nel cassetto fiscale, dallo stesso portale finto: dati inventati, guasti realistici."
+   ],
+   "en": [
+    "List of tax returns",
+    "The list of returns in the cassetto fiscale, from the same fake portal: made-up data, realistic failures."
+   ],
+   "es": [
+    "Lista de declaraciones",
+    "La lista de declaraciones del cassetto fiscale, del mismo portal falso: datos inventados, fallos realistas."
+   ]
+  }
+ },
+ "origins": {
+  "local": {
+   "it": "calcolato in locale",
+   "en": "local result",
+   "es": "calculado en local"
+  },
+  "local_none": {
+   "it": "calcolato in locale, nessuna richiesta inviata",
+   "en": "local result, no request sent",
+   "es": "calculado en local, ninguna solicitud enviada"
+  },
+  "rec": {
+   "it": "risposta registrata dal servizio vero, 27/12/2026",
+   "en": "response recorded from the live service, 27 Dec 2026",
+   "es": "respuesta registrada del servicio real, 27/12/2026"
+  },
+  "rec_cassette": {
+   "it": "risposta registrata dal servizio vero",
+   "en": "response recorded from the live service",
+   "es": "respuesta registrada del servicio real"
+  },
+  "observed": {
+   "it": "risposta osservata dal vivo il 27/12/2026 e riprodotta su quella registrata: durante la generazione della pagina il servizio rifiutava le richieste",
+   "en": "answer seen live on 27 Dec 2026 and replayed from the recording, since the service was refusing requests while we built this page",
+   "es": "respuesta observada en directo el 27/12/2026, reproducida sobre la respuesta registrada: mientras se generaba la página, el servicio rechazaba las solicitudes"
+  },
+  "refused": {
+   "it": "registrata dal servizio vero, 27/12/2026 alle 13:01",
+   "en": "recorded from the live service, 27 Dec 2026, 13:01",
+   "es": "registrada del servicio real, 27/12/2026 a las 13:01"
+  },
+  "demo": {
+   "it": "portale finto in locale: dati inventati, guasti realistici",
+   "en": "local fake portal: made-up data, realistic failures",
+   "es": "portal falso en local: datos inventados, fallos realistas"
+  },
+  "demo_cu": {
+   "it": "modulo CU 2026 ufficiale, con dati inventati stampati dal portale locale, letto dal codice",
+   "en": "official 2026 CU form, invented data printed by the local portal, read by the code",
+   "es": "modelo CU 2026 oficial, con datos inventados impresos por el portal local, leído por el código"
+  },
+  "demo_pdf": {
+   "it": "PDF finto generato dal portale locale, scaricato e letto dal codice",
+   "en": "fake PDF from the local portal, downloaded and read by the code",
+   "es": "PDF falso generado por el portal local, descargado y leído por el código"
+  },
+  "demo_browser": {
+   "it": "portale finto in locale, letto con Playwright (Chromium)",
+   "en": "local fake portal, read with Playwright (Chromium)",
+   "es": "portal falso en local, leído con Playwright (Chromium)"
+  }
+ },
+ "status": {
+  "ok": {
+   "tone": "good",
+   "it": "Dato trovato",
+   "en": "Found",
+   "es": "Dato encontrado"
+  },
+  "decoded": {
+   "tone": "good",
+   "it": "Decodificato",
+   "en": "Decoded",
+   "es": "Decodificado"
+  },
+  "not_found": {
+   "tone": "info",
+   "it": "Non trovato",
+   "en": "Not found",
+   "es": "No encontrado"
+  },
+  "invalid_input": {
+   "tone": "info",
+   "it": "Input non valido",
+   "en": "Invalid input",
+   "es": "Entrada no válida"
+  },
+  "ambiguous": {
+   "tone": "warn",
+   "it": "Più candidati",
+   "en": "Several candidates",
+   "es": "Varios candidatos"
+  },
+  "source_unavailable": {
+   "tone": "warn",
+   "it": "Fonte non disponibile",
+   "en": "Source unavailable",
+   "es": "Fuente no disponible"
+  },
+  "rate_limited": {
+   "tone": "warn",
+   "it": "Troppe richieste",
+   "en": "Rate limited",
+   "es": "Demasiadas solicitudes"
+  },
+  "auth_failed": {
+   "tone": "bad",
+   "it": "Accesso interrotto",
+   "en": "Access failed",
+   "es": "Acceso interrumpido"
+  },
+  "schema_drift": {
+   "tone": "bad",
+   "it": "Dato incoerente",
+   "en": "Inconsistent data",
+   "es": "Dato incoherente"
+  },
+  "internal_error": {
+   "tone": "bad",
+   "it": "Errore interno",
+   "en": "Internal error",
+   "es": "Error interno"
+  }
+ },
+ "bridge": [
+  [
+   {
+    "it": "Cl@ve",
+    "en": "Cl@ve",
+    "es": "Cl@ve"
+   },
+   {
+    "it": "SPID / CIE",
+    "en": "SPID / CIE",
+    "es": "SPID / CIE"
+   },
+   {
+    "it": "simulato: notifica, rifiuto, scadenza, livello",
+    "en": "simulated: notification, refusal, expiry, level",
+    "es": "simulado: notificación, rechazo, caducidad, nivel"
+   }
+  ],
+  [
+   {
+    "it": "Agencia Tributaria",
+    "en": "Agencia Tributaria",
+    "es": "Agencia Tributaria"
+   },
+   {
+    "it": "Agenzia delle Entrate, cassetto fiscale: 730, Redditi PF, CU",
+    "en": "Agenzia delle Entrate, cassetto fiscale: 730, Redditi PF, CU",
+    "es": "Agenzia delle Entrate, cassetto fiscale: 730, Redditi PF, CU"
+   },
+   {
+    "it": "portale finto: elenco delle dichiarazioni; CU sul modulo ufficiale 2026, 730 imitato",
+    "en": "fake portal: list of returns; CU on the official 2026 form, 730 imitated",
+    "es": "portal falso: lista de declaraciones; CU en el modelo oficial 2026, 730 imitado"
+   }
+  ],
+  [
+   {
+    "it": "Seguridad Social",
+    "en": "Seguridad Social",
+    "es": "Seguridad Social"
+   },
+   {
+    "it": "INPS: estratto contributivo, cedolini",
+    "en": "INPS: contribution record, pension slips",
+    "es": "INPS: extracto de cotizaciones, recibos de pensión"
+   },
+   {
+    "it": "non ancora",
+    "en": "not yet",
+    "es": "todavía no"
+   }
+  ],
+  [
+   {
+    "it": "Catastro",
+    "en": "Catastro",
+    "es": "Catastro"
+   },
+   {
+    "it": "Catasto: visure per soggetto, dietro accesso",
+    "en": "Catasto: per-person records, behind login",
+    "es": "Catasto: consultas por titular, con acceso identificado"
+   },
+   {
+    "it": "solo la mappa pubblica, per coordinate",
+    "en": "public map alone, by coordinates",
+    "es": "solo el mapa público, por coordenadas"
+   }
+  ]
+ ]
+}

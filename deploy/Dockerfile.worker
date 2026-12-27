@@ -1,0 +1,15 @@
+# Browser worker for EKS. Build from the repo root:
+#   docker build -f deploy/Dockerfile.worker -t pa-bridge-worker .
+FROM python:3.13-slim
+WORKDIR /app
+COPY pyproject.toml README.md ./
+COPY src ./src
+# libatomic1: the Playwright Node driver needs it before `install --with-deps` can even run
+RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 && rm -rf /var/lib/apt/lists/* \
+ && pip install --no-cache-dir ".[browser]" \
+ && PLAYWRIGHT_BROWSERS_PATH=/ms-playwright python -m playwright install --with-deps chromium \
+ && useradd --uid 10001 --create-home worker
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright PORT=8080
+USER 10001
+EXPOSE 8080
+CMD ["python", "-m", "pa_bridge.worker"]

@@ -1,0 +1,22 @@
+{
+  "isValid" : true,
+  "requestDate" : "2026-12-27T11:22:52.653Z",
+  "userError" : "VALID",
+  "name" : "TIM S.P.A.",
+  "address" : "VIA GAETANO NEGRI 1 \n20123 MILANO MI\n",
+  "requestIdentifier" : "",
+  "originalVatNumber" : "00488410010",
+  "vatNumber" : "00488410010",
+  "viesApproximate" : {
+    "name" : "---",
+    "street" : "---",
+    "postalCode" : "---",
+    "city" : "---",
+    "companyType" : "---",
+    "matchName" : 3,
+    "matchStreet" : 3,
+    "matchPostalCode" : 3,
+    "matchCity" : 3,
+    "matchCompanyType" : 3
+  }
+}
