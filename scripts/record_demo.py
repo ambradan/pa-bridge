@@ -80,12 +80,14 @@ def main() -> None:
             time.sleep(0.05)
         phone = (f"<div class='row'><div class='phone'><iframe src='{base}/idp/app?cf={pdfs.LUCIA}'></iframe></div>"
                  "<div><div class='step'>1 · consent</div><p class='cap'>{text}</p><p class='note'>{note}</p></div></div>")
-        page.set_content(card(phone.format(text="The lender asks for Lucia's documents. A SPID request reaches her phone.",
-                                           note="pa-bridge sends the login request once: each retry would put a second notification on her phone.")))
+        page.set_content(card(phone.format(text="The lender asks for the customer's documents. A SPID request reaches their phone.",
+                                           note="pa-bridge sends the login request once: each retry would put a second notification on their phone.")))
         page.frame_locator("iframe").locator("#approva").wait_for()
         shot(3200)
         page.frame_locator("iframe").locator("#approva").click()
-        page.set_content(card(phone.format(text="She approves. Meanwhile pa-bridge polled the request's status and sent nothing else.",
+        # the approval is a form post inside the phone: replacing the page before it lands drops it
+        page.frame_locator("iframe").locator("#approva").wait_for(state="detached", timeout=10_000)
+        page.set_content(card(phone.format(text="The customer approves. Meanwhile pa-bridge polled the request's status and sent nothing else.",
                                            note="Refused, expired, unanswered, SPID level 1: four different outcomes, none retried.")))
         page.frame_locator("iframe").locator("body").wait_for()
         shot(2600)
