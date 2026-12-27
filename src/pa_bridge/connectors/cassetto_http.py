@@ -75,12 +75,17 @@ class _Run:
     warnings: list[str] = field(default_factory=list)
 
 
-class _SessionLost(Exception):
-    pass
+class _SessionLost(AuthFailed):
+    """Another login for the same user ended our session. Handled where we can resume; anywhere else
+    it reaches the caller as auth_failed/session_taken_over, never as a crash."""
+
+    def __init__(self) -> None:
+        super().__init__("our portal session was ended by another login for the same user", reason="session_taken_over")
 
 
-class _TokenExpired(Exception):
-    pass
+class _TokenExpired(AuthFailed):
+    def __init__(self) -> None:
+        super().__init__("API token rejected", reason="token_expired")
 
 
 class CassettoHttpConnector(Connector):
@@ -171,20 +176,32 @@ class CassettoHttpConnector(Connector):
         if not m:
             raise SchemaDrift("after login, no SPID waiting page (id=spid-wait)")
         nxt = self._wait_for_consent(run, m.group(1))
-        r = self._get(client, "GET", f"{base}{nxt}", prov)
+        # The callback carries a one-time code. Sent once and not followed: a retry, ours or one
+        # triggered by an error on the page it redirects to, would replay a used code, the portal
+        # would refuse it, and the only way back is a second SPID request to the customer.
+        r = request(client, "GET", f"{base}{nxt}", prov=prov, policy=RetryPolicy(attempts=1), follow_redirects=False)
+        _raise_if_maintenance(r)
         err = _SPID_ERROR.search(r.text)
         if err:
             reason = err.group(1)
             if reason in common.CONSENT_REASONS:
                 raise common.consent_failure(reason)
             raise AuthFailed(f"SPID callback refused: {reason}", reason="spid_callback_refused")
+        if not r.is_redirect or r.next_request is None:
+            raise SchemaDrift(f"SPID callback answered {r.status_code}, not a redirect")
+        # the session cookie is set now: the landing page can be retried like any other GET
+        r = self._get(client, "GET", str(r.next_request.url), prov)
         if r.url.path != "/cassetto":
             raise SchemaDrift(f"SPID callback ended on {r.url.path}, not /cassetto")
         m = _CFG.search(r.text)
         if not m:
             raise SchemaDrift("cassetto page no longer exposes window.__PF__")
-        cfg = json.loads(m.group(1))
-        return _Session(api=cfg["api"], key=cfg["k"], token=self._token(client, base, cfg["api"], prov))
+        try:
+            cfg = json.loads(m.group(1))
+            api, key = cfg["api"], cfg["k"]
+        except (ValueError, KeyError, TypeError) as e:
+            raise SchemaDrift(f"window.__PF__ changed shape ({type(e).__name__})") from e
+        return _Session(api=api, key=key, token=self._token(client, base, api, prov))
 
     def _wait_for_consent(self, run: _Run, req: str) -> str:
         deadline = time.monotonic() + self.consent_timeout_s

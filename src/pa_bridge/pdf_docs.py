@@ -218,9 +218,11 @@ def _parse_cu_ade(pages: list[list[Frag]], subject_cf: str) -> dict[str, Any]:
     percipiente = box("percipiente_cf")
     who = {"codice_fiscale": percipiente, "cognome": box("percipiente_cognome"), "nome": box("percipiente_nome")}
     if percipiente != subject_cf:
-        raise DocumentError(f"CU is for {percipiente}, not {subject_cf}", reason="other_person")
+        # never name the other person: this message reaches the lender in the envelope's warnings
+        found = "no codice fiscale could be read" if percipiente is None else "the codice fiscale on it is someone else's"
+        raise DocumentError(f"CU is not for the customer: {found}", reason="other_person")
     if area("cf_pagina_2") != percipiente:
-        raise DocumentError(f"page 2 is for {area('cf_pagina_2')}, page 1 for {percipiente}", reason="inconsistent")
+        raise DocumentError("page 1 and page 2 carry different codici fiscali", reason="inconsistent")
     year = area("anno")
     if year is None or not year.isdigit():
         raise DocumentError(f"no tax year in the 'relativa all'anno' box ({year!r})", reason="layout_changed")
@@ -249,7 +251,7 @@ def _parse_cu_ade(pages: list[list[Frag]], subject_cf: str) -> dict[str, Any]:
         "pensione": money(box("pensione")),
         "altri_redditi_assimilati": money(box("altri_assimilati")),
         "assegni_coniuge": money(box("assegni_coniuge")),
-        "giorni_lavoro_dipendente": int(giorni) if giorni else None,
+        "giorni_lavoro_dipendente": _days(giorni),
         "data_inizio": _date_digits(box("data_inizio")),
         "data_cessazione": _date_digits(box("data_cessazione")),
         "ritenute_irpef": money(box("ritenute_irpef")),
@@ -294,7 +296,7 @@ def _parse_730(ls: list[Line], subject_cf: str) -> dict[str, Any]:
     cfs = row("Codice fiscale").values
     column = next((i for i, (_x, cf) in enumerate(cfs) if cf == subject_cf), None)
     if column is None:
-        raise DocumentError(f"730 is for {[cf for _x, cf in cfs]}, not {subject_cf}", reason="other_person")
+        raise DocumentError(f"730 is not for the customer: none of its {len(cfs)} codici fiscali match", reason="other_person")
     x = cfs[column][0]
 
     def cell(label: str) -> str | None:
@@ -327,6 +329,14 @@ def _parse_730(ls: list[Line], subject_cf: str) -> dict[str, Any]:
 
 
 # --------------------------------------------------------------------------- summary
+
+
+def _days(raw: str | None) -> int | None:
+    if not raw:
+        return None
+    if not raw.isdigit():
+        raise DocumentError(f"days of employment box holds {raw!r}, not a number", reason="layout_changed")
+    return int(raw)
 
 
 def summarize(docs: list[dict[str, Any]]) -> tuple[dict[str, Any], list[str]]:
@@ -363,6 +373,10 @@ def summarize(docs: list[dict[str, Any]]) -> tuple[dict[str, Any], list[str]]:
         y["cu_considerate"].append(latest["id"])
         y["lavoro_dipendente"] = round(y["lavoro_dipendente"] + (latest["lavoro_dipendente"] or 0.0), 2)
         y["giorni_lavoro_dipendente"] += latest["giorni_lavoro_dipendente"] or 0
+        other = {k: latest[k] for k in ("pensione", "altri_redditi_assimilati") if latest.get(k)}
+        if other:
+            what = ", ".join(f"{k} {v:.2f}" for k, v in other.items())
+            warnings.append(f"{year}: {latest['id']} also certifies {what}; lavoro_dipendente counts points 1 and 2 only")
         if latest["punti_non_letti"]:
             warnings.append(f"{year}: {latest['id']} has data in boxes not read here ({', '.join(latest['punti_non_letti'])})")
     for y in years.values():

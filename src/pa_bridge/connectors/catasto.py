@@ -83,7 +83,9 @@ class CatastoConnector(Connector):
                 return parse(html)
             except NotFound:
                 pass
-            if not _TableRows.extract(self._query(client, lat, lon, SHEET, prov)):
+            sheet = self._query(client, lat, lon, SHEET, prov)
+            if not _TableRows.extract(sheet):
+                _require_miss(sheet)
                 raise _outside_coverage(lat, lon)
             if subject["search_radius_m"]:
                 candidates = self._ring(client, lat, lon, subject["search_radius_m"], prov)
@@ -114,6 +116,9 @@ class CatastoConnector(Connector):
         resp = request(client, "GET", URL, params=params, prov=prov)
         if layer == PARCEL and prov.url is None:
             prov.url = str(resp.request.url)
+        if resp.status_code != 200:
+            # retries already spent on 502-504; any other status is the service failing, never "no parcel"
+            raise SourceUnavailable(f"WMS answered HTTP {resp.status_code}", reason=f"http_{resp.status_code}")
         if "ServiceException" in resp.text:
             code, detail = _exception_parts(resp.text)
             text = f"{code}: {detail[:120]}" if detail else code
@@ -157,11 +162,22 @@ def _outside_coverage(lat: float, lon: float) -> NotFound:
     return NotFound("the AdE cadastral map has no sheet here (sea, lake, or not mapped)", reason="outside_ade_coverage")
 
 
+def _require_miss(html: str) -> None:
+    """A miss is one exact body: the WMS prints its own header line and nothing else.
+
+    Anything else without a table (an error page, a maintenance notice, a login wall)
+    is not evidence that the map is empty here.
+    """
+    if "<table" in html.lower():
+        raise SchemaDrift("WMS returned a table with no th/td pairs")
+    if html.strip() not in ("", "Content-Type: text/html"):
+        raise SchemaDrift(f"WMS answered a page that is neither a parcel nor the empty reply: {html.strip()[:80]!r}")
+
+
 def parse(html: str) -> tuple[dict[str, Any], list[str]]:
     rows = _TableRows.extract(html)
     if not rows:
-        if "<table" in html.lower():
-            raise SchemaDrift("WMS returned a table with no th/td pairs")
+        _require_miss(html)
         raise NotFound("no cadastral parcel at this point")
     missing = [k for k in _REQUIRED if k not in rows]
     if missing:

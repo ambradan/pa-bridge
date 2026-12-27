@@ -100,6 +100,7 @@ def test_unexpected_crash_still_returns_an_envelope(portal, monkeypatch):
     monkeypatch.setattr(cassetto_common, "normalize_rows", boom)
     out = handler({"connector": "cassetto-http", "subject": CF})
     assert out["status"] == "internal_error" and "KeyError" in out["error"]
+    assert "surprise" not in out["error"]  # the exception text can hold document data: logged, not returned
 
 
 def test_lambda_refuses_browser_connector():

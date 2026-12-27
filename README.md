@@ -4,7 +4,7 @@ pa-bridge turns Italian public-administration data into one auditable JSON envel
 
 **In 30 seconds.** From the repo folder (`cd pa-bridge`),
 `uv run python -m pa_bridge.demo` starts a local fake tax portal and asks for a
-customer's documents with her (simulated) SPID consent. It reads her CU (on the
+customer's documents with their (simulated) SPID consent. It reads their CU (on the
 **official 2026 form** of the Agenzia delle Entrate) and 730 into what a lender
 needs: income per year, and what it left out and why.
 [`docs/casebook.html`](https://ambradan.github.io/pa-bridge/casebook.html) shows 38 cases, in Italian, English
@@ -26,8 +26,8 @@ portal, and adds two real public side checks (VAT number, land registry).
 | Seguridad Social | INPS: contribution record, pension slips | not yet |
 | Catastro | Catasto: per-person property records (behind login) | only the public map, by coordinates (real) |
 
-The Spanish column follows third-party descriptions of Belender; I couldn't
-read its own site from here.
+The Spanish column follows public descriptions of how this is done in Spain
+with Cl@ve.
 
 A `200` from a source is the easy half. The other half is answers that are
 correct in form and still lead a lender to the wrong decision: two CU for one
@@ -103,8 +103,9 @@ comando lo muestra todo: `uv run python -m pa_bridge.demo`.
 and `details` carries structured extras, such as the candidate parcels. For a
 bank, the distinction that matters most is **not_found** (the source answered:
 there is no record) against **source_unavailable** (we couldn't ask). Merging them
-tells a lender a real company doesn't exist. `raw_sha256` lets you prove later
-which payload a field came from.
+tells a lender a real company doesn't exist. `raw_sha256` is the hash of the
+first payload the fields came from; pa-bridge stores no payloads, so proving it
+later means the caller keeps the payload.
 
 ## Things found by poking the real sources
 
@@ -220,6 +221,10 @@ test suite and the casebook page cover all of them.
   sheet layer. Sheet present: the point is on a street, `no_parcel_at_point`,
   retry with `lat,lon~20` to get the nearby parcels as `ambiguous` candidates
   (never "the nearest one"). No sheet: `outside_ade_coverage`.
+- *An error isn't an empty map.* A miss is one exact body: the WMS prints
+  `Content-Type: text/html` and nothing else. Any status other than `200` is
+  `source_unavailable`; a page with no table that isn't that body (an error
+  page, a maintenance notice) is `schema_drift`. Neither becomes `not_found`.
 - *Tavolare.* In Trentino-Alto Adige the AdE map has nothing, and the property
   may exist: land is in the Libro fondiario (`outside_ade_coverage_tavolare`).
   In Trieste and Gorizia the map *does* show parcels (`L424A001700.2873/1`,
@@ -231,7 +236,7 @@ test suite and the casebook page cover all of them.
   them apart as sezioni (B, C and D seen: Bazzano, Crespellano, Monteveglio);
   foglio/particella numbers repeat across them. `comune + foglio + particella`
   isn't a key there; pa-bridge always carries the sezione and warns about it.
-- *Refusal vs. drift.* After a burst of ~50 requests the WMS answered the same
+- *Refusal vs. drift.* While I was mapping these cases, the WMS began answering a
   request it had accepted with `200` + `ServiceException ERRX-2`, and
   kept doing so (I polled every 5 minutes; it still refused about 40 minutes
   later). A malformed request gets "Richiesta … non valida" instead. The first
@@ -256,8 +261,9 @@ test suite and the casebook page cover all of them.
 - *Token expiring mid-pagination*: the connector refreshes it once per page,
   then fails with `token_rejected`.
 - *One session per user.* If the customer logs in while we read, the portal
-  ends our session. We log in again once (a second SPID request) and resume
-  from the same page; the second time, we stop with `session_taken_over`.
+  ends our session. The HTTP connector logs in again once (a second SPID
+  request) and resumes from the same page; the second time, it stops with
+  `session_taken_over`. The browser connector stops at the first one.
 - *Two jobs for the same customer at once* would close each other's session
   and send her two SPID requests. Connectors that log in as the customer
   (`logs_in_as_subject`) take a lock on the codice fiscale first; the second
@@ -302,21 +308,24 @@ covers parsing `45.123,40` from the Italian-locale DOM.
 |---|---|
 | 30% random 503s | `ok`; 20/20 runs succeeded while 20 errors were injected |
 | 100% 503 | `source_unavailable` after bounded retries with jitter |
-| `429 Retry-After: 1` | waits and retries; `Retry-After` above 30 s fails fast instead of sleeping inside a Lambda |
+| `429 Retry-After: 1` | waits and retries; `Retry-After` above 30 s fails fast instead of sleeping inside a Lambda, with `retry_after_s` in `details` |
 | renames `reddito_complessivo` | `schema_drift` on both connectors; never a row with a silent `null` |
 | drops pages but keeps `total` | `schema_drift`: "announced 6, read 2" is an error, not a shorter tax history |
 | serves a maintenance page with `200` | `source_unavailable/maintenance`, one request |
 | expires the token between pages | refreshed, `ok` |
-| ends our session (another login) | logs in again once and resumes; twice is `auth_failed/session_taken_over` |
+| ends our session (another login) | HTTP: logs in again once and resumes, twice is `auth_failed/session_taken_over`; browser: stops at once |
 | changes the signature scheme | `auth_failed` with a hint, not empty data |
 | customer refuses / never answers / request expires | `auth_failed` with `consent_denied` / `consent_timeout` / `consent_expired`; one notification sent |
 | customer's SPID is level 1 | `auth_failed/spid_level_insufficient` |
 | 503 on the login `POST` | `source_unavailable`, the `POST` sent once (it's a notification) |
+| 503 on the page after the customer approves | retried; the one-time callback code is sent once, never replayed |
 | codice fiscale with no cassetto | `auth_failed/unknown_user`, no notification sent |
 | session cookie, key and tokens | never in the envelope |
 | PDF without text, PDF of someone else, unknown PDF | `non_letti` + incomplete year / left out with a warning / `schema_drift` |
 | CU on another year's form, or with a page 2 of someone else | `schema_drift/layout_changed` / `inconsistent` |
 | two CU, same employer, year and date | that year's income `null`, with a warning |
+| CU with pension or other income in points 3-4 | read, and a warning: `lavoro_dipendente` counts points 1 and 2 only |
+| a document for someone else | left out; the warning never contains the other person's codice fiscale |
 | second job for a customer already being read | `rate_limited/subject_busy`, 0 requests sent, `retry_after_s: 30` |
 | connector bug (`KeyError`) | `internal_error` envelope, logged with a stack trace; the caller never gets one |
 
@@ -333,15 +342,17 @@ uv run python -m pa_bridge catasto 45.30351,9.417~12    # on a street: list near
 # the whole thing in one command, on fake data
 uv run python -m pa_bridge.demo                # summary; --json for the envelope
 uv run python -m pa_bridge.demo --phone        # you press "Autorizza" on the simulated phone
+uv run python -m pa_bridge.demo --phone --it   # same, summary in Italian
 
 # the casebook page (docs/casebook.html) and the GIF (docs/demo.gif)
 uv run --extra browser python scripts/casebook.py
 uv run --extra browser --with pillow python scripts/record_demo.py
+uv run --extra browser python scripts/record_video.py --lang it   # walkthrough video (WebM), checks what it shows
 
 # demo portal + connectors
 uv run python -m pa_bridge.demo_portal.server &        # PF_CHAOS=0.3 PF_VARIANT=v3 to misbehave
-uv run python -m pa_bridge documenti-http NRELCU90H52F205X     # Lucia: CU, 730 precompilato, joint 730, scan
-uv run python -m pa_bridge documenti-http NREMRC88C04L219R     # Marco: spouse column of the joint 730
+uv run python -m pa_bridge documenti-http NRELCU90H52F205X     # declarant: CU, 730 precompilato, joint 730, scan
+uv run python -m pa_bridge documenti-http NREMRC88C04L219R     # spouse: second column of the joint 730
 uv run python -m pa_bridge cassetto-http RSSMRA85T10A562S
 uv run --extra browser python -m pa_bridge cassetto-browser RSSMRA85T10A562S
 ```
@@ -367,6 +378,10 @@ bundled Chromium.
   can start). Non-root, read-only root filesystem, all capabilities dropped,
   memory-backed `/dev/shm` (Chromium crashes on the default 64 Mi), no CPU
   limit (a throttled Chromium times out instead of failing fast), HPA.
+
+The Lambda handler shortens the SPID wait to the time the Lambda has left,
+minus 30 s for the downloads, so a slow customer ends in `consent_timeout`
+instead of a killed Lambda that something re-runs with a second notification.
 
 Local checks: both images build; the Lambda image answered real VIES and
 catasto requests through the Lambda runtime interface emulator; the worker

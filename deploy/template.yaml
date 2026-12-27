@@ -1,6 +1,6 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
-Description: pa-bridge HTTP connectors (VIES, catasto, cassetto-http) as one container Lambda.
+Description: pa-bridge HTTP connectors (VIES, catasto, cassetto-http, documenti-http) as one container Lambda.
 
 Parameters:
   ImageUri:
@@ -15,7 +15,9 @@ Resources:
       ImageUri: !Ref ImageUri
       Architectures: [x86_64]
       MemorySize: 512
-      Timeout: 60            # RetryPolicy gives up well before this; see http.py
+      # The SPID connectors wait up to 120 s for the customer, then download. The handler
+      # shortens that wait to fit the time left, so the Lambda never dies mid-wait.
+      Timeout: 180
       # Public administration systems are shared and fragile. Reserved
       # concurrency is the blunt, reliable global rate limit: at most N
       # concurrent requests reach any source, whatever the traffic upstream.

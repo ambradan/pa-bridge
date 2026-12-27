@@ -46,7 +46,8 @@ def run_connector(conn: Connector, raw_subject: str) -> Envelope:
         reason, details = e.reason, e.details
     except Exception as e:  # a caller must always get an envelope, never a stack trace
         log.exception("connector %s crashed", conn.name)
-        data, warnings, status, error = None, [], Status.INTERNAL_ERROR, f"{type(e).__name__}: {e}"
+        # the message can hold document content; it stays in our logs, the caller gets the type
+        data, warnings, status, error = None, [], Status.INTERNAL_ERROR, f"{type(e).__name__} (details in the connector log)"
     prov.duration_ms = int((time.monotonic() - started) * 1000)
     return Envelope(
         source=conn.source_id,

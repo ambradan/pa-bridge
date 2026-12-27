@@ -7,7 +7,6 @@ off, a box the reader doesn't know, a page from another person, a different form
 
 import hashlib
 import io
-import re
 
 import pytest
 from pypdf import PdfReader, PdfWriter
@@ -104,8 +103,7 @@ def test_wrong_year_in_the_box_is_inconsistent():
 def test_blank_form_reads_as_nothing_filled_not_as_zero():
     with pytest.raises(pdf_docs.DocumentError) as e:
         pdf_docs.parse(pdfs.CU_TEMPLATE.read_bytes(), pdfs.LUCIA)
-    assert e.value.reason == "other_person" and "None" in str(e.value)
-    assert re.search(r"CU is for None", str(e.value))
+    assert e.value.reason == "other_person" and "no codice fiscale could be read" in str(e.value)
 
 
 def test_the_later_cu_wins_whatever_order_the_portal_lists_them_in():

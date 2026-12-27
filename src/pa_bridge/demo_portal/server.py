@@ -1,6 +1,6 @@
 """A fake "cassetto fiscale" portal, for local testing only.
 
-The real sources Belender reads sit behind SPID/CIE logins, which a demo can't
+The real sources (the cassetto fiscale and the like) sit behind SPID/CIE logins, which a demo can't
 and shouldn't touch. This portal reproduces the parts that make those sources
 hard to automate, so the connectors have something honest to fight with:
 

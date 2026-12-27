@@ -61,6 +61,8 @@ class RateLimited(ConnectorError):
     status = Status.RATE_LIMITED
 
     def __init__(self, message: str, *, retry_after: float | None = None, **kw):
+        if retry_after is not None:  # the caller schedules the retry, so it needs the number
+            kw["details"] = {**(kw.get("details") or {}), "retry_after_s": retry_after}
         super().__init__(message, **kw)
         self.retry_after = retry_after
 
