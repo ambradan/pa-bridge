@@ -380,20 +380,20 @@ def pdf_cases(portal: PortalState) -> list[dict]:
 
         def line(l):
             if l == "it":
-                return (f"Marco: colonna {d['ruolo']} · reddito complessivo {eur(d['reddito_complessivo'], l)} "
-                        f"(la prima colonna, di Lucia: {eur(lucia, l)})")
+                return (f"richiedente: colonna {d['ruolo']} · reddito complessivo {eur(d['reddito_complessivo'], l)} "
+                        f"(la prima colonna, del dichiarante: {eur(lucia, l)})")
             if l == "en":
-                return (f"Marco: {EN_WORD[d['ruolo']]} column · total income {eur(d['reddito_complessivo'], l)} "
-                        f"(the first column, Lucia's: {eur(lucia, l)})")
-            return (f"Marco: columna {ES_WORD[d['ruolo']]} · ingresos totales {eur(d['reddito_complessivo'], l)} "
-                    f"(la primera columna, la de Lucia: {eur(lucia, l)})")
+                return (f"applicant: {EN_WORD[d['ruolo']]} column · total income {eur(d['reddito_complessivo'], l)} "
+                        f"(the first column, the declarant's: {eur(lucia, l)})")
+            return (f"solicitante: columna {ES_WORD[d['ruolo']]} · ingresos totales {eur(d['reddito_complessivo'], l)} "
+                    f"(la primera columna, la del declarante: {eur(lucia, l)})")
         return tuple(line(l) for l in LANGS)
 
     def sign(r, o):
         lu, ma = doc(r, "730-2025")["esito"], o["marco"]
         w = lambda t, l: t if l == "it" else (EN_WORD if l == "en" else ES_WORD)[t]  # noqa: E731
         return tuple(
-            (f"Lucia: {w(lu['tipo'], l)} {eur(lu['importo'], l)} · Marco: {w(ma['tipo'], l)} {eur(ma['importo'], l)}")
+            (f"{w('dichiarante', l)}: {w(lu['tipo'], l)} {eur(lu['importo'], l)} · {w('coniuge', l)}: {w(ma['tipo'], l)} {eur(ma['importo'], l)}")
             for l in LANGS)
 
     def scan(r, o):

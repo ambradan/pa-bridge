@@ -95,44 +95,44 @@
   "subject_busy": {
    "it": {
     "t": "Due lavori in parallelo per una persona",
-    "s": "Partono insieme due lavori per Lucia: l'elenco delle dichiarazioni e i documenti. Il portale ammette una sola sessione per persona.",
+    "s": "Partono insieme due lavori per lo stesso cliente: l'elenco delle dichiarazioni e i documenti. Il portale ammette una sola sessione per persona.",
     "n": "Partono tutti e due.",
-    "c": "I lavori si chiudono la sessione a vicenda e Lucia riceve due richieste SPID.",
+    "c": "I lavori si chiudono la sessione a vicenda e al cliente arrivano due richieste SPID.",
     "d": "Ferma il secondo lavoro prima che invii nulla: «riprova tra 30 secondi». Il cliente riceve una richiesta sola."
    },
    "en": {
     "t": "Two jobs for the same person at once",
-    "s": "Two jobs for Lucia start together: the list of returns and the documents. The portal allows one session per person.",
+    "s": "Two jobs for the same customer start together: the list of returns and the documents. The portal allows one session per person.",
     "n": "Both start.",
-    "c": "They close each other's session and Lucia's phone gets two SPID requests.",
+    "c": "They close each other's session and the customer's phone gets two SPID requests.",
     "d": "The second job stops before sending anything: 'retry in 30 seconds'. The customer gets one request."
    },
    "es": {
     "t": "Dos trabajos para la misma persona a la vez",
-    "s": "Arrancan a la vez dos trabajos para Lucia: la lista de declaraciones y los documentos. El portal admite una sola sesión por persona.",
+    "s": "Arrancan a la vez dos trabajos para el mismo cliente: la lista de declaraciones y los documentos. El portal admite una sola sesión por persona.",
     "n": "Arrancan los dos.",
-    "c": "Cada uno cierra la sesión del otro; a Lucia le llegan dos solicitudes SPID.",
+    "c": "Cada uno cierra la sesión del otro; al cliente le llegan dos solicitudes SPID.",
     "d": "El segundo se detiene antes de enviar nada: «reintentar en 30 segundos». El cliente recibe una sola solicitud."
    }
   },
   "cu_two": {
    "it": {
     "t": "Due datori di lavoro nello stesso anno",
-    "s": "Nel 2025 Lucia ha lavorato 120 giorni per Alfa e 245 per Beta: due Certificazioni Uniche per lo stesso anno.",
+    "s": "Nel 2025 il cliente ha lavorato 120 giorni per Alfa e 245 per Beta: due Certificazioni Uniche per lo stesso anno.",
     "n": "Si legge una CU: reddito 14.200 €.",
     "c": "Reddito sottostimato di oltre metà: la banca respinge chi era idoneo.",
     "d": "Somma le CU di datori diversi per lo stesso anno, riporta i giorni di ciascuna e avvisa che sono più di una."
    },
    "en": {
     "t": "Two employers in the same year",
-    "s": "In 2025 Lucia worked 120 days for Alfa and 245 for Beta: two Certificazioni Uniche (employer income statements) for one year.",
+    "s": "In 2025 the customer worked 120 days for Alfa and 245 for Beta: two Certificazioni Uniche (employer income statements) for one year.",
     "n": "Read one CU: income €14,200.",
     "c": "You see under half the income and turn down a borrower who qualified.",
     "d": "Sums CUs from different employers in the same year and warns there are several, with each employer's days."
    },
    "es": {
     "t": "Dos empleadores en el mismo año",
-    "s": "En 2025 Lucia trabajó 120 días para Alfa y 245 para Beta: dos Certificazioni Uniche (certificados de retenciones del empleador) para un mismo año.",
+    "s": "En 2025 el cliente trabajó 120 días para Alfa y 245 para Beta: dos Certificazioni Uniche (certificados de retenciones del empleador) para un mismo año.",
     "n": "Lee una CU: ingresos de 14.200 €.",
     "c": "Ingresos infravalorados en más de la mitad: el banco deniega el préstamo a quien cumplía los requisitos.",
     "d": "Suma las CU de empleadores distintos del mismo año, indica los días de cada una y avisa de que hay más de una."
@@ -141,21 +141,21 @@
   "cu_point2": {
    "it": {
     "t": "Il contratto a tempo determinato sta nel punto 2",
-    "s": "Beta ha assunto Lucia a tempo determinato. Nel modulo CU 2026 quel reddito va nel punto 2; il punto 1 è per il tempo indeterminato.",
+    "s": "Beta ha assunto il cliente a tempo determinato. Nel modulo CU 2026 quel reddito va nel punto 2; il punto 1 è per il tempo indeterminato.",
     "n": "Si legge il punto 1, «redditi di lavoro dipendente».",
     "c": "Manca il reddito di Beta: per il 2025 risultano 14.200 € invece di 37.610 €.",
     "d": "Somma i punti 1 e 2 e li riporta anche separati. Se trova compilato un riquadro che non sa leggere, lo segnala."
    },
    "en": {
     "t": "A fixed-term contract goes in point 2",
-    "s": "Beta hired Lucia on a fixed-term contract. On the 2026 CU form that income goes in point 2; point 1 is for open-ended contracts.",
+    "s": "Beta hired the customer on a fixed-term contract. On the 2026 CU form that income goes in point 2; point 1 is for open-ended contracts.",
     "n": "Read point 1, 'employment income'.",
     "c": "You miss Beta's income: 2025 shows €14,200 instead of €37,610.",
     "d": "Adds points 1 and 2 and reports each one on its own. It reports any filled box it can't read."
    },
    "es": {
     "t": "El contrato temporal va en el punto 2",
-    "s": "Beta contrató a Lucia con un contrato temporal. En el modelo CU 2026 esos ingresos van en el punto 2; el punto 1 es para contratos indefinidos.",
+    "s": "Beta contrató al cliente con un contrato temporal. En el modelo CU 2026 esos ingresos van en el punto 2; el punto 1 es para contratos indefinidos.",
     "n": "Lee el punto 1, «rendimientos del trabajo».",
     "c": "Faltan los ingresos de Beta: para 2025 salen 14.200 € en lugar de 37.610 €.",
     "d": "Suma los puntos 1 y 2 y también los da por separado. Si encuentra rellenada una casilla que no sabe leer, la señala."
@@ -210,21 +210,21 @@
   "draft_730": {
    "it": {
     "t": "Un 730 mai inviato",
-    "s": "Da fine aprile nel cassetto c'è il 730 precompilato: una proposta dell'Agenzia, con numeri veri. Lucia non l'ha ancora inviato.",
+    "s": "Da fine aprile nel cassetto c'è il 730 precompilato: una proposta dell'Agenzia, con numeri veri. Il cliente non l'ha ancora inviato.",
     "n": "Dichiarazione dei redditi 2025: reddito 37.610 €.",
     "c": "La banca valuta una dichiarazione inesistente: il cliente può ancora cambiarla o non presentarla.",
     "d": "Senza protocollo telematico lo mette tra i «non presentati», con i suoi numeri, separato dalle dichiarazioni."
    },
    "en": {
     "t": "An unsent 730",
-    "s": "From late April the cassetto holds the 730 precompilato, a proposal from the Agenzia with real numbers. Lucia hasn't sent it.",
+    "s": "From late April the cassetto holds the 730 precompilato, a proposal from the Agenzia with real numbers. The customer hasn't sent it.",
     "n": "2025 tax return: income €37,610.",
     "c": "You decide on a return that doesn't exist. The customer can change it or never file it.",
     "d": "No protocollo telematico, no tax return. Lists it as 'not filed', numbers kept apart."
    },
    "es": {
     "t": "Un 730 sin enviar",
-    "s": "Desde finales de abril el cassetto contiene el 730 precompilato: una propuesta de la Agenzia delle Entrate (la AEAT italiana), con cifras reales. Lucia aún no lo ha enviado.",
+    "s": "Desde finales de abril el cassetto contiene el 730 precompilato: una propuesta de la Agenzia delle Entrate (la AEAT italiana), con cifras reales. El cliente aún no lo ha enviado.",
     "n": "Declaración de la renta 2025: ingresos de 37.610 €.",
     "c": "El banco decide sobre una declaración que no existe: el cliente aún puede cambiarla o no presentarla.",
     "d": "Sin protocollo telematico no hay declaración: va a «no presentadas», con sus cifras pero aparte."
@@ -233,47 +233,47 @@
   "joint": {
    "it": {
     "t": "Il richiedente nel 730 congiunto",
-    "s": "Lucia e Marco hanno presentato un 730 congiunto. Il prestito lo chiede Marco, che nel modulo è la seconda colonna.",
+    "s": "Due coniugi hanno presentato un 730 congiunto. Il prestito lo chiede il coniuge, che nel modulo è la seconda colonna.",
     "n": "Si legge la prima colonna.",
-    "c": "La banca dà a Marco il reddito di Lucia.",
+    "c": "La banca attribuisce al coniuge il reddito del dichiarante.",
     "d": "Cerca la colonna con il codice fiscale del richiedente e legge quella sola, per posizione."
    },
    "en": {
     "t": "The joint 730 and the applicant",
-    "s": "Lucia and Marco filed a joint 730. Marco is applying for the loan, and he is the form's second column.",
+    "s": "A married couple filed a joint 730. The spouse is applying for the loan, and is the form's second column.",
     "n": "Read the first column.",
-    "c": "You credit Marco with Lucia's income.",
+    "c": "You credit the spouse with the declarant's income.",
     "d": "Reads by position the one column holding the applicant's codice fiscale."
    },
    "es": {
     "t": "El 730 conjunto: ¿quién es el solicitante?",
-    "s": "Lucia y Marco presentaron un 730 conjunto. Marco pide el préstamo y en el modelo ocupa la segunda columna.",
+    "s": "Un matrimonio presentó un 730 conjunto. El préstamo lo pide el cónyuge, que en el modelo ocupa la segunda columna.",
     "n": "Lee la primera columna.",
-    "c": "Atribuyen a Marco los ingresos de Lucia.",
+    "c": "Atribuyen al cónyuge los ingresos del declarante.",
     "d": "Busca la columna con el codice fiscale del solicitante y lee solo esa, por posición."
    }
   },
   "sign": {
    "it": {
     "t": "Un credito scritto con il segno meno",
-    "s": "Nel prospetto di liquidazione il risultato di Lucia è «-412,00»: le spetta un rimborso.",
+    "s": "Nel prospetto di liquidazione il risultato del dichiarante è «-412,00»: gli spetta un rimborso.",
     "n": "412 € di imposta da pagare.",
     "c": "La banca vede nel rimborso un debito fiscale.",
-    "d": "Legge il segno: esito «credito». Per Marco, nella stessa dichiarazione, «debito»."
+    "d": "Legge il segno: esito «credito». Per il coniuge, nella stessa dichiarazione, «debito»."
    },
    "en": {
     "t": "A credit written with a minus sign",
-    "s": "Lucia's settlement result is '-412,00': the tax office owes her a refund.",
+    "s": "The declarant's settlement result is '-412,00': a refund is due.",
     "n": "€412 of tax due.",
     "c": "You take a refund for a tax debt.",
-    "d": "Reads the sign: outcome 'credit'. Marco, in the same return, gets 'debt'."
+    "d": "Reads the sign: outcome 'credit'. The spouse, in the same return, gets 'debt'."
    },
    "es": {
     "t": "Un saldo a devolver escrito con signo menos",
-    "s": "En la liquidación, el resultado de Lucia es «-412,00»: le corresponde una devolución.",
+    "s": "En la liquidación, el resultado del declarante es «-412,00»: le corresponde una devolución.",
     "n": "412 € de impuesto a pagar.",
     "c": "Una devolución leída como deuda con el fisco.",
-    "d": "Lee el signo: resultado «a devolver». Para Marco, en la misma declaración, «a pagar»."
+    "d": "Lee el signo: resultado «a devolver». Para el cónyuge, en la misma declaración, «a pagar»."
    }
   },
   "scan": {
